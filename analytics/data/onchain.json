@@ -1,14 +1,22 @@
 {
  "version": 1,
- "generated_at": "2026-12-07T13:50:19.739Z",
+ "generated_at": "2026-12-07T14:09:37.078Z",
  "method": "Starknet JSON-RPC: starknet_getEvents on each game contract; unique transactions and unique sender accounts per UTC day, week (Mon-Mon) and calendar month. Realms shard games: Herald.",
  "rpc": [
   "starknet-rpc.publicnode.com"
  ],
- "head_block": 19134447,
+ "head_block": 19132814,
  "schedule": "Every Monday 04:17 UTC and on the 1st of each month 04:47 UTC",
  "periods": {
   "weeks": [
+   "2026-09-14",
+   "2026-09-21",
+   "2026-09-28",
+   "2026-10-05",
+   "2026-10-12",
+   "2026-10-19",
+   "2026-10-26",
+   "2026-11-02",
    "2026-11-09",
    "2026-11-16",
    "2026-11-23",
@@ -16,6 +24,8 @@
    "2026-12-07"
   ],
   "months": [
+   "2026-09-01",
+   "2026-10-01",
    "2026-11-01",
    "2026-12-01"
   ]
@@ -55,7 +65,7 @@
      "address": "0x6d774e3762e34538ac743f668c228cf49f6824b0bf3b34b8e0a159e92d20062",
      "label": "Gaffer League Vault V5",
      "source": "OLI label (growthepie)",
-     "events": 10
+     "events": 28
     },
     {
      "address": "0x26f9aa5945ca12659d1fe4cf9bcf732049d9e03cc9c9282f4b26c9a8978843b",
@@ -83,6 +93,62 @@
    },
    "weekly": [
     {
+     "start": "2026-09-14",
+     "end": "2026-09-21",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-09-21",
+     "end": "2026-09-28",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-09-28",
+     "end": "2026-10-05",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-05",
+     "end": "2026-10-12",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-19",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-19",
+     "end": "2026-10-26",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-26",
+     "end": "2026-11-02",
+     "tx": 6,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-02",
+     "end": "2026-11-09",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
      "start": "2026-11-09",
      "end": "2026-11-16",
      "tx": 0,
@@ -107,18 +173,32 @@
      "start": "2026-11-30",
      "end": "2026-12-07",
      "tx": 4,
-     "wallets": null,
+     "wallets": 1,
      "final": true
     },
     {
      "start": "2026-12-07",
      "end": "2026-12-14",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": false
     }
    ],
    "monthly": [
+    {
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "tx": 12,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-01",
+     "end": "2026-11-01",
+     "tx": 6,
+     "wallets": null,
+     "final": true
+    },
     {
      "start": "2026-11-01",
      "end": "2026-12-01",
@@ -130,11 +210,136 @@
      "start": "2026-12-01",
      "end": "2027-01-01",
      "tx": 4,
-     "wallets": null,
+     "wallets": 1,
      "final": false
     }
    ],
    "daily": [
+    {
+     "day": "2026-10-07",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-08",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-09",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-10",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-11",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-12",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-13",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-14",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-15",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-16",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-17",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-18",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-19",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-20",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-21",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-22",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-23",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-24",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-25",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-26",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-27",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-28",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-29",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-30",
+     "tx": 5,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-31",
+     "tx": 1,
+     "wallets": null
+    },
     {
      "day": "2026-11-01",
      "tx": 0,
@@ -283,45 +488,45 @@
     {
      "day": "2026-11-30",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-01",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-02",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-03",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-04",
      "tx": 3,
-     "wallets": null
+     "wallets": 1
     },
     {
      "day": "2026-12-05",
      "tx": 1,
-     "wallets": null
+     "wallets": 1
     },
     {
      "day": "2026-12-06",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-07",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     }
    ],
-   "updated_through": "2026-12-07T13:44:03.000Z"
+   "updated_through": "2026-12-07T12:58:02.000Z"
   },
   {
    "slug": "realms-frontier",
@@ -340,6 +545,70 @@
    "note": null,
    "herald_mode": "frontier",
    "weekly": [
+    {
+     "start": "2026-09-14",
+     "end": "2026-09-21",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-09-21",
+     "end": "2026-09-28",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-09-28",
+     "end": "2026-10-05",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-05",
+     "end": "2026-10-12",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-19",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-19",
+     "end": "2026-10-26",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-26",
+     "end": "2026-11-02",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-11-02",
+     "end": "2026-11-09",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
     {
      "start": "2026-11-09",
      "end": "2026-11-16",
@@ -382,6 +651,22 @@
     }
    ],
    "monthly": [
+    {
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-01",
+     "end": "2026-11-01",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
     {
      "start": "2026-11-01",
      "end": "2026-12-01",
@@ -434,30 +719,30 @@
    "shard": {
     "source": "herald",
     "url": "https://herald.realms.party",
-    "confirmed_block": 452089,
-    "players": 714,
-    "realms": 714,
+    "confirmed_block": 453244,
+    "players": 716,
+    "realms": 716,
     "games": [
      {
       "game_id": 1,
       "name": "frontier-1796212800",
       "status": "Live",
       "day_index": 6,
-      "players": 714,
-      "realms": 714,
+      "players": 716,
+      "realms": 716,
       "tx_total": 168383,
       "aspect_members": {
-       "1": 178,
+       "1": 179,
        "2": 229,
        "3": 150,
-       "4": 157
+       "4": 158
       },
       "start": 1796212800,
       "end": 1799092800
      }
     ]
    },
-   "updated_through": "2026-12-07T13:50:19.665Z"
+   "updated_through": "2026-12-07T14:09:37.008Z"
   },
   {
    "slug": "realms-blitz",
@@ -560,245 +845,440 @@
    "herald_mode": "blitz",
    "weekly": [
     {
+     "start": "2026-09-14",
+     "end": "2026-09-21",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-09-21",
+     "end": "2026-09-28",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-09-28",
+     "end": "2026-10-05",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-05",
+     "end": "2026-10-12",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-19",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-19",
+     "end": "2026-10-26",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-26",
+     "end": "2026-11-02",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-11-02",
+     "end": "2026-11-09",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
      "start": "2026-11-09",
      "end": "2026-11-16",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-11-16",
      "end": "2026-11-23",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-11-23",
      "end": "2026-11-30",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-11-30",
      "end": "2026-12-07",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-12-07",
      "end": "2026-12-14",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": false
     }
    ],
    "monthly": [
     {
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-01",
+     "end": "2026-11-01",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
      "start": "2026-11-01",
      "end": "2026-12-01",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-12-01",
      "end": "2027-01-01",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": false
     }
    ],
    "daily": [
     {
+     "day": "2026-10-07",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-08",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-09",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-10",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-11",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-12",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-13",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-14",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-15",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-16",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-17",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-18",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-19",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-20",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-21",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-22",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-23",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-24",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-25",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-26",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-27",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-28",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-29",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-30",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-31",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
      "day": "2026-11-01",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-02",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-03",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-04",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-05",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-06",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-07",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-08",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-09",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-10",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-11",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-12",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-13",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-14",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-15",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-16",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-17",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-18",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-19",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-20",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-21",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-22",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-23",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-24",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-25",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-26",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-27",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-28",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-29",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-30",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-01",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-02",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-03",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-04",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-05",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-06",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-07",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     }
    ],
-   "updated_through": "2026-12-07T13:44:03.000Z"
+   "updated_through": "2026-12-07T12:58:02.000Z"
   },
   {
    "slug": "stakewars",
@@ -834,13 +1314,13 @@
      "address": "0x23f86f5b4702f6ba114b82fb73448c58aad8f37a28b508b80bf129ee1edc405",
      "label": "Death Mountain Core",
      "source": "OLI label (growthepie)",
-     "events": 5038
+     "events": 1484787
     },
     {
      "address": "0x539d24dfdaa2866d975fa93db501b971c08786f2c88e719800be39903e43bbc",
      "label": "Loot Survivor Dungeon",
      "source": "OLI label (growthepie)",
-     "events": 1
+     "events": 3374
     },
     {
      "address": "0x26aa88895cfd078bc16e9f089703c70ea492c778a48b55b7f58ad6f6eb134d6",
@@ -852,7 +1332,7 @@
      "address": "0x3cafe867e9f5dc7ccf73471b98c1d6d6d54804744cef9626accd217b6ad1dd2",
      "label": "Game Core v2",
      "source": "OLI label (growthepie)",
-     "events": 574340
+     "events": 573765
     },
     {
      "address": "0x45b55409c6b5000132211a1c03dab1ae71ea2e51b53b3796f040b80850ec959",
@@ -882,7 +1362,7 @@
      "address": "0x46db77f066f1bec5ae53d2cf3686a262f308eb904e6b426251bcdf3a6bf34f0",
      "label": "Loot survivor - Greed Dungeon",
      "source": "OLI label (growthepie)",
-     "events": 0
+     "events": 548
     },
     {
      "address": "0x445ba9a79934e2f330e5bcda102ca29b9e03284840c36e5804f2a24a808f5a7",
@@ -894,25 +1374,25 @@
      "address": "0x452810188c4cb3aebd63711a3b445755bc0d6c4f27b923fdd99b1a118858136",
      "label": "Dungeon Ticket",
      "source": "OLI label (growthepie)",
-     "events": 15694
+     "events": 34895
     },
     {
      "address": "0x11afdfce6a8c4514c542f57f9ec91a9076784e229df55e1a3d6ec4f9c40183b",
      "label": "Game Core v2",
      "source": "OLI label (growthepie)",
-     "events": 3750
+     "events": 115187
     },
     {
      "address": "0x12ac35cf5112dd1bacd2f1e7342eb5951566262ab52c3c7dddd2b9a77840741",
      "label": "Greed Run v2 Dungeon",
      "source": "OLI label (growthepie)",
-     "events": 857
+     "events": 3310
     },
     {
      "address": "0x6179f1c747672c08861da1df3b167eb337cba403778345db2aa9840cc3deb86",
      "label": "Game Core v2",
      "source": "OLI label (growthepie)",
-     "events": 0
+     "events": 39379
     },
     {
      "address": "0xbcda5aa421e6ea01a9917839551db741eb260713cd35c6a8e6f1a1293fd0a5",
@@ -936,7 +1416,7 @@
      "address": "0x75ca042091b8e1418d0510b8d6519a89222ef5f7bbceb0ff760bb3c62c98174",
      "label": "Beast Mode",
      "source": "OLI label (growthepie)",
-     "events": 10916
+     "events": 10914
     },
     {
      "address": "0x3a664e858b0ae32105a7c433d23bf5f03a4a9237e66143b902c4684333e962e",
@@ -948,7 +1428,7 @@
      "address": "0x235fe8597adebb8cc6251797de251ba9fb95d9f13ecc53b8eb2734badf7df37",
      "label": "Super Death Mountain Game Core Legacy",
      "source": "OLI label (growthepie)",
-     "events": 0
+     "events": 10511
     },
     {
      "address": "0x45a1ef5f00a8b00e526d36a1d021b786db25ecf779e3fce391009571ead7fb9",
@@ -960,7 +1440,7 @@
      "address": "0x337e25669f6cc7b81a507ebe0d908249cacad9b6e2c0fa43fecb6b6b04b109e",
      "label": "Karats Dungeon",
      "source": "OLI label (growthepie)",
-     "events": 17
+     "events": 240
     },
     {
      "address": "0x3fc7ecd6d577daa1ee855a9fa13a914d01acda06715c9fc74f1ee1a5e346a01",
@@ -1024,6 +1504,62 @@
    },
    "weekly": [
     {
+     "start": "2026-09-14",
+     "end": "2026-09-21",
+     "tx": 8727,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-09-21",
+     "end": "2026-09-28",
+     "tx": 17888,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-09-28",
+     "end": "2026-10-05",
+     "tx": 18568,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-05",
+     "end": "2026-10-12",
+     "tx": 9782,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-19",
+     "tx": 10809,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-19",
+     "end": "2026-10-26",
+     "tx": 102283,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-26",
+     "end": "2026-11-02",
+     "tx": 9728,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-02",
+     "end": "2026-11-09",
+     "tx": 35347,
+     "wallets": null,
+     "final": true
+    },
+    {
      "start": "2026-11-09",
      "end": "2026-11-16",
      "tx": 88515,
@@ -1048,18 +1584,32 @@
      "start": "2026-11-30",
      "end": "2026-12-07",
      "tx": 63297,
-     "wallets": null,
+     "wallets": 198,
      "final": true
     },
     {
      "start": "2026-12-07",
      "end": "2026-12-14",
-     "tx": 3464,
-     "wallets": null,
+     "tx": 2889,
+     "wallets": 32,
      "final": false
     }
    ],
    "monthly": [
+    {
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "tx": 259992,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-01",
+     "end": "2026-11-01",
+     "tx": 140196,
+     "wallets": null,
+     "final": true
+    },
     {
      "start": "2026-11-01",
      "end": "2026-12-01",
@@ -1070,12 +1620,137 @@
     {
      "start": "2026-12-01",
      "end": "2027-01-01",
-     "tx": 59615,
-     "wallets": null,
+     "tx": 59040,
+     "wallets": 194,
      "final": false
     }
    ],
    "daily": [
+    {
+     "day": "2026-10-07",
+     "tx": 619,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-08",
+     "tx": 2101,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-09",
+     "tx": 1342,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-10",
+     "tx": 2157,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-11",
+     "tx": 1976,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-12",
+     "tx": 2056,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-13",
+     "tx": 2195,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-14",
+     "tx": 1751,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-15",
+     "tx": 2502,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-16",
+     "tx": 1024,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-17",
+     "tx": 961,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-18",
+     "tx": 320,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-19",
+     "tx": 694,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-20",
+     "tx": 686,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-21",
+     "tx": 1193,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-22",
+     "tx": 22386,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-23",
+     "tx": 32055,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-24",
+     "tx": 25970,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-25",
+     "tx": 19299,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-26",
+     "tx": 4397,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-27",
+     "tx": 568,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-28",
+     "tx": 1337,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-29",
+     "tx": 885,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-30",
+     "tx": 1325,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-31",
+     "tx": 432,
+     "wallets": null
+    },
     {
      "day": "2026-11-01",
      "tx": 784,
@@ -1224,45 +1899,45 @@
     {
      "day": "2026-11-30",
      "tx": 7146,
-     "wallets": null
+     "wallets": 57
     },
     {
      "day": "2026-12-01",
      "tx": 10125,
-     "wallets": null
+     "wallets": 155
     },
     {
      "day": "2026-12-02",
      "tx": 10589,
-     "wallets": null
+     "wallets": 148
     },
     {
      "day": "2026-12-03",
      "tx": 9086,
-     "wallets": null
+     "wallets": 149
     },
     {
      "day": "2026-12-04",
      "tx": 13318,
-     "wallets": null
+     "wallets": 83
     },
     {
      "day": "2026-12-05",
      "tx": 7312,
-     "wallets": null
+     "wallets": 125
     },
     {
      "day": "2026-12-06",
      "tx": 5721,
-     "wallets": null
+     "wallets": 87
     },
     {
      "day": "2026-12-07",
-     "tx": 3464,
-     "wallets": null
+     "tx": 2889,
+     "wallets": 32
     }
    ],
-   "updated_through": "2026-12-07T13:44:03.000Z"
+   "updated_through": "2026-12-07T12:58:02.000Z"
   },
   {
    "slug": "jokers-of-neon",
@@ -1282,13 +1957,13 @@
      "address": "0x150eedfa3936bf5c4f402bcbfc96a973c7407d6214d0d405a9b4d6eb8567ce8",
      "label": "Jokers of Neon Cards World",
      "source": "OLI label (growthepie)",
-     "events": 6979
+     "events": 22472
     },
     {
      "address": "0x39c8aff3ceda2fffddf0ac20a94c465de6c0020372d43d225cf83655ef99477",
      "label": "Profile World",
      "source": "OLI label (growthepie)",
-     "events": 3064
+     "events": 19137
     },
     {
      "address": "0x321dd8e65b5ea0f6a6e4904abe83a23bf114c000d2dd7dab53a484d6c29c06e",
@@ -1318,13 +1993,13 @@
      "address": "0x6b734db9fd1244f26622204a89dc6e212620f1413ec8cbc46f2c0bb53fc7deb",
      "label": "XP System",
      "source": "OLI label (growthepie)",
-     "events": 502
+     "events": 3454
     },
     {
      "address": "0x4ddbbab7aa237c1b73c931b6f836ded6036f5e12d4898fccdcde81d494f7956",
      "label": "Jokers of Neon: Cards",
      "source": "OLI label (growthepie)",
-     "events": 855
+     "events": 3489
     },
     {
      "address": "0x6968a95fcffb72eac37e0df879cfa0ccae866ad3ad28c8bdd93ecc727b839da",
@@ -1336,7 +2011,7 @@
      "address": "0x315572ea5bc40c02a9126e01c8d5be2a033125bc3fb154c73d8220af132f1dd",
      "label": "Season System",
      "source": "OLI label (growthepie)",
-     "events": 0
+     "events": 2
     }
    ],
    "note": null,
@@ -1351,6 +2026,62 @@
     }
    },
    "weekly": [
+    {
+     "start": "2026-09-14",
+     "end": "2026-09-21",
+     "tx": 728,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-09-21",
+     "end": "2026-09-28",
+     "tx": 117,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-09-28",
+     "end": "2026-10-05",
+     "tx": 666,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-05",
+     "end": "2026-10-12",
+     "tx": 827,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-19",
+     "tx": 623,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-19",
+     "end": "2026-10-26",
+     "tx": 576,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-26",
+     "end": "2026-11-02",
+     "tx": 596,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-02",
+     "end": "2026-11-09",
+     "tx": 404,
+     "wallets": null,
+     "final": true
+    },
     {
      "start": "2026-11-09",
      "end": "2026-11-16",
@@ -1376,18 +2107,32 @@
      "start": "2026-11-30",
      "end": "2026-12-07",
      "tx": 194,
-     "wallets": null,
+     "wallets": 4,
      "final": true
     },
     {
      "start": "2026-12-07",
      "end": "2026-12-14",
      "tx": 2,
-     "wallets": null,
+     "wallets": 2,
      "final": false
     }
    ],
    "monthly": [
+    {
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "tx": 3308,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-01",
+     "end": "2026-11-01",
+     "tx": 2912,
+     "wallets": null,
+     "final": true
+    },
     {
      "start": "2026-11-01",
      "end": "2026-12-01",
@@ -1399,11 +2144,136 @@
      "start": "2026-12-01",
      "end": "2027-01-01",
      "tx": 185,
-     "wallets": null,
+     "wallets": 4,
      "final": false
     }
    ],
    "daily": [
+    {
+     "day": "2026-10-07",
+     "tx": 114,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-08",
+     "tx": 131,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-09",
+     "tx": 94,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-10",
+     "tx": 135,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-11",
+     "tx": 102,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-12",
+     "tx": 130,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-13",
+     "tx": 99,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-14",
+     "tx": 138,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-15",
+     "tx": 86,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-16",
+     "tx": 94,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-17",
+     "tx": 62,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-18",
+     "tx": 14,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-19",
+     "tx": 11,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-20",
+     "tx": 28,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-21",
+     "tx": 84,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-22",
+     "tx": 64,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-23",
+     "tx": 150,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-24",
+     "tx": 118,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-25",
+     "tx": 121,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-26",
+     "tx": 81,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-27",
+     "tx": 113,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-28",
+     "tx": 84,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-29",
+     "tx": 94,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-30",
+     "tx": 68,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-31",
+     "tx": 56,
+     "wallets": null
+    },
     {
      "day": "2026-11-01",
      "tx": 100,
@@ -1552,45 +2422,45 @@
     {
      "day": "2026-11-30",
      "tx": 11,
-     "wallets": null
+     "wallets": 4
     },
     {
      "day": "2026-12-01",
      "tx": 56,
-     "wallets": null
+     "wallets": 4
     },
     {
      "day": "2026-12-02",
      "tx": 13,
-     "wallets": null
+     "wallets": 4
     },
     {
      "day": "2026-12-03",
      "tx": 60,
-     "wallets": null
+     "wallets": 4
     },
     {
      "day": "2026-12-04",
      "tx": 11,
-     "wallets": null
+     "wallets": 4
     },
     {
      "day": "2026-12-05",
      "tx": 37,
-     "wallets": null
+     "wallets": 4
     },
     {
      "day": "2026-12-06",
      "tx": 6,
-     "wallets": null
+     "wallets": 4
     },
     {
      "day": "2026-12-07",
      "tx": 2,
-     "wallets": null
+     "wallets": 2
     }
    ],
-   "updated_through": "2026-12-07T13:44:03.000Z"
+   "updated_through": "2026-12-07T12:58:02.000Z"
   },
   {
    "slug": "blob-arena",
@@ -1692,245 +2562,440 @@
    },
    "weekly": [
     {
+     "start": "2026-09-14",
+     "end": "2026-09-21",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-09-21",
+     "end": "2026-09-28",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-09-28",
+     "end": "2026-10-05",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-05",
+     "end": "2026-10-12",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-19",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-19",
+     "end": "2026-10-26",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-26",
+     "end": "2026-11-02",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-11-02",
+     "end": "2026-11-09",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
      "start": "2026-11-09",
      "end": "2026-11-16",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-11-16",
      "end": "2026-11-23",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-11-23",
      "end": "2026-11-30",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-11-30",
      "end": "2026-12-07",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-12-07",
      "end": "2026-12-14",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": false
     }
    ],
    "monthly": [
     {
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-01",
+     "end": "2026-11-01",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
      "start": "2026-11-01",
      "end": "2026-12-01",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-12-01",
      "end": "2027-01-01",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": false
     }
    ],
    "daily": [
     {
+     "day": "2026-10-07",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-08",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-09",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-10",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-11",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-12",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-13",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-14",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-15",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-16",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-17",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-18",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-19",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-20",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-21",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-22",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-23",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-24",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-25",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-26",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-27",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-28",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-29",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-30",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-31",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
      "day": "2026-11-01",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-02",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-03",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-04",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-05",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-06",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-07",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-08",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-09",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-10",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-11",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-12",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-13",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-14",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-15",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-16",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-17",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-18",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-19",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-20",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-21",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-22",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-23",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-24",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-25",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-26",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-27",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-28",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-29",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-30",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-01",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-02",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-03",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-04",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-05",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-06",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-07",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     }
    ],
-   "updated_through": "2026-12-07T13:44:03.000Z"
+   "updated_through": "2026-12-07T12:58:02.000Z"
   },
   {
    "slug": "corsair",
@@ -1950,7 +3015,7 @@
      "address": "0x1396d5df31922799610a9710bc69c5cb59c3427b400403d43c198de5d0003e3",
      "label": "Scores",
      "source": "OLI label (growthepie)",
-     "events": 4
+     "events": 66
     }
    ],
    "note": null,
@@ -1965,6 +3030,62 @@
     }
    },
    "weekly": [
+    {
+     "start": "2026-09-14",
+     "end": "2026-09-21",
+     "tx": 10,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-09-21",
+     "end": "2026-09-28",
+     "tx": 14,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-09-28",
+     "end": "2026-10-05",
+     "tx": 2,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-05",
+     "end": "2026-10-12",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-19",
+     "tx": 1,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-19",
+     "end": "2026-10-26",
+     "tx": 1,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-26",
+     "end": "2026-11-02",
+     "tx": 1,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-02",
+     "end": "2026-11-09",
+     "tx": 4,
+     "wallets": null,
+     "final": true
+    },
     {
      "start": "2026-11-09",
      "end": "2026-11-16",
@@ -1990,18 +3111,32 @@
      "start": "2026-11-30",
      "end": "2026-12-07",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-12-07",
      "end": "2026-12-14",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": false
     }
    ],
    "monthly": [
+    {
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "tx": 59,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-10-01",
+     "end": "2026-11-01",
+     "tx": 3,
+     "wallets": null,
+     "final": true
+    },
     {
      "start": "2026-11-01",
      "end": "2026-12-01",
@@ -2013,11 +3148,136 @@
      "start": "2026-12-01",
      "end": "2027-01-01",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": false
     }
    ],
    "daily": [
+    {
+     "day": "2026-10-07",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-08",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-09",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-10",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-11",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-12",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-13",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-14",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-15",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-16",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-17",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-18",
+     "tx": 1,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-19",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-20",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-21",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-22",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-23",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-24",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-25",
+     "tx": 1,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-26",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-27",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-28",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-29",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-30",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-10-31",
+     "tx": 1,
+     "wallets": null
+    },
     {
      "day": "2026-11-01",
      "tx": 0,
@@ -2166,45 +3426,45 @@
     {
      "day": "2026-11-30",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-01",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-02",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-03",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-04",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-05",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-06",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-07",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     }
    ],
-   "updated_through": "2026-12-07T13:44:03.000Z"
+   "updated_through": "2026-12-07T12:58:02.000Z"
   },
   {
    "slug": "starkorbs",
@@ -2300,245 +3560,440 @@
    },
    "weekly": [
     {
+     "start": "2026-09-14",
+     "end": "2026-09-21",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-09-21",
+     "end": "2026-09-28",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-09-28",
+     "end": "2026-10-05",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-05",
+     "end": "2026-10-12",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-19",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-19",
+     "end": "2026-10-26",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-26",
+     "end": "2026-11-02",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-11-02",
+     "end": "2026-11-09",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
      "start": "2026-11-09",
      "end": "2026-11-16",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-11-16",
      "end": "2026-11-23",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-11-23",
      "end": "2026-11-30",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-11-30",
      "end": "2026-12-07",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-12-07",
      "end": "2026-12-14",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": false
     }
    ],
    "monthly": [
     {
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
+     "start": "2026-10-01",
+     "end": "2026-11-01",
+     "tx": 0,
+     "wallets": 0,
+     "final": true
+    },
+    {
      "start": "2026-11-01",
      "end": "2026-12-01",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": true
     },
     {
      "start": "2026-12-01",
      "end": "2027-01-01",
      "tx": 0,
-     "wallets": null,
+     "wallets": 0,
      "final": false
     }
    ],
    "daily": [
     {
+     "day": "2026-10-07",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-08",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-09",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-10",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-11",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-12",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-13",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-14",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-15",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-16",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-17",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-18",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-19",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-20",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-21",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-22",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-23",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-24",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-25",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-26",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-27",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-28",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-29",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-30",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
+     "day": "2026-10-31",
+     "tx": 0,
+     "wallets": 0
+    },
+    {
      "day": "2026-11-01",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-02",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-03",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-04",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-05",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-06",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-07",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-08",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-09",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-10",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-11",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-12",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-13",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-14",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-15",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-16",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-17",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-18",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-19",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-20",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-21",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-22",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-23",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-24",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-25",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-26",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-27",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-28",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-29",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-11-30",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-01",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-02",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-03",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-04",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-05",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-06",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     },
     {
      "day": "2026-12-07",
      "tx": 0,
-     "wallets": null
+     "wallets": 0
     }
    ],
-   "updated_through": "2026-12-07T13:44:03.000Z"
+   "updated_through": "2026-12-07T12:58:02.000Z"
   },
   {
    "slug": "realmofzee",
