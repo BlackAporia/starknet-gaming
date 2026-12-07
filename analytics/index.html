@@ -5,10 +5,10 @@
 <script>(function(){var t=null;try{t=localStorage.getItem("sg-theme")}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#06050d">
 <title>Analytics · Starknet Gaming</title>
-<link rel="icon" href="../assets/logos/starknet-gaming.png" type="image/png">
-<link rel="apple-touch-icon" href="../assets/logos/starknet-gaming.png">
+<link rel="icon" href="../assets/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
 <meta name="sg-build" content="table-only-mobile-1">
 <meta name="description" content="Clear on-chain analytics for Starknet games: active players, volume, genre trends and regular updates. Pulled from Starkscan & Voyager.">
 <meta property="og:title" content="Analytics · Starknet Gaming">
@@ -18,12 +18,13 @@
 <link rel="canonical" href="https://starknet-gaming.com/analytics">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    Starknet Gaming Analytics. polished dashboard
-   Brand accent kept (#9d4dff). Typography & density tuned for
-   a modern product analytics feel.
+   Brand chrome (logo, primary buttons, active nav) follows the
+   main site: coral #fd5f56 -> pink #f36d97, Poppins headings.
+   Data colors (#9d4dff etc.) are kept for the charts.
    ============================================================ */
 :root{
   --bg:            #09090b;
@@ -57,7 +58,9 @@
   --r-sm:          6px;
   --r-lg:          14px;
 
+  --f-display:     "Poppins", "Inter", system-ui, sans-serif;
   --f-sans:        "Inter", system-ui, -apple-system, sans-serif;
+  --brand-grad:    linear-gradient(100deg,#ffab53,#ff7a5c 45%,#f36d97);
   --f-mono:        "JetBrains Mono", ui-monospace, monospace;
 
   --shadow-sm:     0 1px 2px rgba(0,0,0,.35);
@@ -106,7 +109,7 @@ body{
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:rgba(157,77,255,.35)}
+::selection{background:rgba(253,95,86,.35)}
 
 *::-webkit-scrollbar{width:8px;height:8px}
 *::-webkit-scrollbar-thumb{background:var(--ink-4);border-radius:8px}
@@ -114,7 +117,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Type */
 h1,h2,h3,h4{font-family:var(--f-sans);font-weight:600;margin:0;letter-spacing:-.02em;line-height:1.25}
-h1{font-size:22px;letter-spacing:-.03em}
+h1{font-family:var(--f-display);font-size:22px;letter-spacing:-.02em}
 h2{font-size:15px}
 h3{font-size:13px}
 .eyebrow{
@@ -145,12 +148,12 @@ h3{font-size:13px}
 .brand-mark img{height:30px;width:auto;max-width:72px;border-radius:50%;display:block}
 .brand-mark.no-logo{
   width:28px;height:28px;
-  background:linear-gradient(135deg,var(--purple),#7b34e0);
+  background:linear-gradient(135deg,#ff7a5c,#f36d97);
   display:grid;place-items:center;
 }
 .brand-mark.no-logo::before{content:"SG";font-weight:700;font-size:11px;line-height:1;color:#fff;letter-spacing:-.02em}
-.brand-txt{font-weight:600;font-size:13px;line-height:1.25;letter-spacing:-.01em}
-.brand-txt span{display:block;font-weight:400;font-size:11px;color:var(--ink-3);letter-spacing:0}
+.brand-txt{font-family:var(--f-display);font-weight:600;font-size:13px;line-height:1.25;letter-spacing:-.01em}
+.brand-txt span{display:block;font-family:var(--f-sans);font-weight:400;font-size:11px;color:var(--ink-3);letter-spacing:0}
 
 nav.rail{padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1}
 .rail-label{padding:12px 10px 6px}
@@ -161,10 +164,10 @@ nav.rail{padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow-y
   position:relative;transition:background .12s,color .12s;
 }
 .nav-item:hover{background:var(--panel-2);color:var(--ink)}
-.nav-item.on{background:var(--purple-soft);color:var(--ink)}
+.nav-item.on{background:rgba(253,95,86,.1);color:var(--ink)}
 .nav-item.on::before{
   content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;
-  border-radius:2px;background:var(--purple);
+  border-radius:2px;background:linear-gradient(#ff7a5c,#f36d97);
 }
 .nav-item svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;opacity:.9}
 .nav-count{margin-left:auto;font-family:var(--f-mono);font-size:10px;color:var(--ink-3);font-weight:500}
@@ -290,9 +293,9 @@ nav.rail{padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow-y
 }
 .btn:hover{background:var(--panel-hover);border-color:var(--border-strong)}
 .btn-primary{
-  background:linear-gradient(135deg,var(--purple),#7b34e0);
-  color:#fff;border-color:transparent;
-  box-shadow:0 4px 14px -6px rgba(157,77,255,.7);
+  background:var(--brand-grad);
+  color:#190812;font-weight:600;border-color:transparent;
+  box-shadow:0 4px 14px -6px rgba(253,95,86,.7);
 }
 .btn-primary:hover{filter:brightness(1.06);border-color:transparent}
 .btn-ghost{background:transparent}
@@ -561,7 +564,7 @@ td{padding:13px 16px}
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="https://starknet-gaming.com/">
-      <div class="brand-mark"><img src="../assets/logos/starknet-gaming.png" alt="" onerror="var p=this.parentElement;p.classList.add('no-logo');this.remove()"></div>
+      <div class="brand-mark"><img src="../assets/brand/logo-192.png" alt="" width="30" height="30" onerror="var p=this.parentElement;p.classList.add('no-logo');this.remove()"></div>
       <div class="brand-txt">Starknet Gaming<span>Analytics</span></div>
     </a>
     <nav class="rail" id="rail"></nav>
