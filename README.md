@@ -34,7 +34,8 @@ Brand assets live in `assets/brand/`:
 - the circular logo in charcoal, white and steel (`logo-192.png`, `logo-512.png`);
 - favicons and the Apple touch icon;
 - the 1200×630 social card (`social-card.jpg`);
-- the X profile set: `x-avatar.png` (400×400) and `x-banner.jpg` (1500×500).
+- the X profile set: `x-avatar.png` (400×400, square tile) and `x-banner.jpg` (1500×500);
+- the square mark on its tile, `logo-square-1024.png`, which the favicons and touch icon are cut from.
 
 ## Features
 
