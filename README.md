@@ -38,7 +38,7 @@ Brand assets live in `assets/brand/`: circular logo (`logo-192.png`, `logo-512.p
 - Two-row marquee with every listed game plus "Play · Build · Compete" words. Clicking a game jumps to it in the registry.
 - Count-up stats computed from the game list (games, live games, genres).
 - Featured carousel with auto-advance progress bars, arrows, swipe and keyboard support.
-- Searchable game registry (**14 games tracked**) with status filters (`All`, `Live`, `New`, `Beta`) showing live counts, genre chips, and a `/` shortcut to focus search.
+- Searchable game registry (**15 games tracked**) with status filters (`All`, `Live`, `New`, `Beta`) showing live counts, genre chips, and a `/` shortcut to focus search.
 - Game cards with 3D tilt, cursor spotlight, status chips, official X and Play links. Games without banner art get a blurred-logo banner automatically.
 - "Built for the post-quantum era" section (STARK proofs, Dojo, Cartridge, STRK20), events, and stack & partners (Dojo, Cartridge, Aegis, StarkRelay).
 - Glass navigation that hides on scroll down, scrollspy, scroll progress bar, full-screen mobile menu, back-to-top button.

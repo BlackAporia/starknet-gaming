@@ -654,7 +654,6 @@ span.ph{display:grid;place-items:center;font:700 13px var(--f-display);color:var
     </nav>
     <div class="nav-actions">
       <a class="nav-chip" href="analytics/">Analytics</a>
-      <a class="nav-chip" href="https://gameshield-dapp.vercel.app/" target="_blank" rel="noopener">Gameshield</a>
       <a class="btn btn-primary btn-sm" href="https://t.me/Starknet_Gaming" target="_blank" rel="noopener">Join</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
@@ -669,7 +668,6 @@ span.ph{display:grid;place-items:center;font:700 13px var(--f-display);color:var
     <a href="#events" style="--i:3"><small>04</small>Events</a>
     <a href="#stack" style="--i:4"><small>05</small>Stack</a>
     <a href="analytics/" style="--i:5"><small>↗</small>Analytics</a>
-    <a href="https://gameshield-dapp.vercel.app/" target="_blank" rel="noopener" style="--i:6"><small>↗</small>Gameshield</a>
   </nav>
   <div class="mm-actions">
     <a class="btn btn-primary" href="https://t.me/Starknet_Gaming" target="_blank" rel="noopener">Join Telegram</a>
@@ -845,7 +843,7 @@ span.ph{display:grid;place-items:center;font:700 13px var(--f-display);color:var
           <div id="slides"></div>
           <div class="stage-top">
             <span class="chip tag">▶ Featured</span>
-            <span class="stage-count mono" id="stage-count"><b>01</b> / 05</span>
+            <span class="stage-count mono" id="stage-count"><b>01</b> / 04</span>
           </div>
           <div class="stage-bottom">
             <div>
@@ -1059,7 +1057,6 @@ span.ph{display:grid;place-items:center;font:700 13px var(--f-display);color:var
       <div class="foot-col">
         <h4>Tools</h4>
         <a href="analytics/">Analytics</a>
-        <a href="https://gameshield-dapp.vercel.app/" target="_blank" rel="noopener">Gameshield</a>
         <a href="https://starknet-ecosystem.com/" target="_blank" rel="noopener">Ecosystem map</a>
       </div>
       <div class="foot-col">
@@ -1093,6 +1090,7 @@ span.ph{display:grid;place-items:center;font:700 13px var(--f-display);color:var
 const GAMES = [
   {name:"ZAP Football", cat:"Sports / Fantasy", status:"new", desc:"Football strategy with real onchain squad decisions.", twitter:"playzapfc", website:"https://playzap.vercel.app/", logo:"assets/logos/zap-football.jpg", art:"assets/art/web/zap-football.webp"},
   {name:"Gaffer", cat:"Sports / Fantasy", status:"live", desc:"Football management & fantasy strategy onchain.", twitter:"Play_Gaffer", website:"https://playgaffer.xyz/", logo:"assets/logos/gaffer.jpg", art:"assets/art/web/gaffer.webp"},
+  {name:"Realms: Frontier", cat:"Strategy / MMO", status:"new", desc:"Fully onchain realm strategy: build, explore and lead expeditions.", twitter:"LootRealms", website:"https://play.realms.party/", logo:"assets/logos/realms-frontier.jpg", art:"assets/art/web/realms-frontier.webp"},
   {name:"Realms Blitz", cat:"Strategy / MMO", status:"new", desc:"Fast two-hour matches on Realms Eternum mechanics.", twitter:"LootRealms", website:"https://realms.world/blitz", logo:"assets/logos/realms-blitz.svg"},
   {name:"StakeWars", cat:"Strategy / MMO", status:"new", desc:"STRK delegation strategy: claim sectors, compete for territory.", twitter:"stake_wars", website:"https://stakewars.gg/", logo:"assets/logos/stakewars.jpg"},
   {name:"Loot Survivor", cat:"Roguelike / Dungeon", status:"live", desc:"Dungeon crawler with real permadeath.", twitter:"LootSurvivor", website:"https://www.deathmountain.gg/", logo:"assets/logos/loot-survivor.png", art:"assets/art/loot.png"},
@@ -1106,7 +1104,7 @@ const GAMES = [
   {name:"Realmofzee", cat:"Creative / Social", status:"new", desc:"Treasure hunt: hide or seek treasures, earn weekly rewards.", twitter:"realmofzeegame", logo:"assets/logos/realms.jpg", art:"assets/art/realmsofzee.jpg"},
   {name:"Axe Arcade", cat:"Cross-chain", status:"beta", desc:"Multiplayer survival with NFT trait gating.", twitter:"schizodio", website:"https://axe.schizod.io/", logo:"assets/logos/axe.jpg", art:"assets/art/web/axe.webp"}
 ];
-const FEATURED_NAMES = ["Escape Saylor","Realmofzee","ZAP Football","Corsair","Hidden"];
+const FEATURED_NAMES = ["Loot Survivor","Realms: Frontier","Corsair","StakeWars"];
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r=document) => r.querySelector(s);
