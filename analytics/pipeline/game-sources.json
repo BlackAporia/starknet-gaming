@@ -1,0 +1,31 @@
+{
+  "_readme": [
+    "Where the onchain numbers for each game on starknet-gaming.com come from.",
+    "Keys are game slugs (the game's name in lowercase, non-letters replaced by '-').",
+    "growthepie: OLI label owner_project. Its labelled gaming contracts are used as the contract list; the activity itself is read from Starknet RPC.",
+    "contracts: extra contract addresses to read, on top of the labelled ones.",
+    "exclude: regex on contract labels to leave out (other games filed under the same owner).",
+    "herald_mode: read the game from the Realms shard indexer (Herald) instead of Starknet mainnet.",
+    "note: shown on the dashboard when a game has no public contract data."
+  ],
+  "zap-football": { "note": "No public contract addresses yet." },
+  "gaffer": {
+    "growthepie": "gaffer",
+    "contracts": [
+      { "address": "0x3dcf0ebba29b6912c239ed02e7f7b3e0d3e5df82f53d54a5507dc24738ce419", "label": "Gaffer League Vault" }
+    ]
+  },
+  "realms-frontier": { "herald_mode": "frontier", "tokenterminal": "realms" },
+  "realms-blitz": { "growthepie": "realms-eternum", "include": "World|Game \\d+", "herald_mode": "blitz", "tokenterminal": "realms" },
+  "stakewars": { "note": "No public contract addresses yet." },
+  "loot-survivor": { "growthepie": "lootsurvivor-provable-games", "exclude": "Summit|Budokan", "tokenterminal": "loot-survivor" },
+  "jokers-of-neon": { "growthepie": "jokersofneon", "tokenterminal": "jokers-of-neon" },
+  "blob-arena": { "growthepie": "blob-arena", "tokenterminal": "blob-arena" },
+  "corsair": { "growthepie": "playcorsair" },
+  "starkorbs": { "note": "No public contract addresses yet." },
+  "hidden": { "note": "Private by design: stakes and moves are shielded, so public counts are not available." },
+  "escape-saylor": { "note": "No public contract addresses yet." },
+  "art-peace": { "growthepie": "art-peace" },
+  "realmofzee": { "note": "No public contract addresses yet." },
+  "axe-arcade": { "note": "Cross-chain game: no Starknet contract addresses published yet." }
+}
