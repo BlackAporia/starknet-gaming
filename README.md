@@ -35,6 +35,7 @@ Brand assets live in `assets/brand/`:
 - favicons and the Apple touch icon;
 - the 1200×630 social card (`social-card.jpg`);
 - the X profile set: `x-avatar.png` (400×400, square tile) and `x-banner.jpg` (1500×500);
+- the Telegram avatar, `tg-avatar.png` (640×640; Telegram crops it to a circle);
 - the square mark on its tile, `logo-square-1024.png`, which the favicons and touch icon are cut from.
 
 ## Features
