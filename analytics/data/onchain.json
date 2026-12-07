@@ -1,0 +1,2576 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-07T13:50:19.739Z",
+ "method": "Starknet JSON-RPC: starknet_getEvents on each game contract; unique transactions and unique sender accounts per UTC day, week (Mon-Mon) and calendar month. Realms shard games: Herald.",
+ "rpc": [
+  "starknet-rpc.publicnode.com"
+ ],
+ "head_block": 19134447,
+ "schedule": "Every Monday 04:17 UTC and on the 1st of each month 04:47 UTC",
+ "periods": {
+  "weeks": [
+   "2026-11-09",
+   "2026-11-16",
+   "2026-11-23",
+   "2026-11-30",
+   "2026-12-07"
+  ],
+  "months": [
+   "2026-11-01",
+   "2026-12-01"
+  ]
+ },
+ "games": [
+  {
+   "slug": "zap-football",
+   "name": "ZAP Football",
+   "cat": "Sports / Fantasy",
+   "status": "new",
+   "desc": "Football strategy with real onchain squad decisions.",
+   "logo": "assets/logos/zap-football.jpg",
+   "art": "assets/art/web/zap-football.webp",
+   "website": "https://playzap.vercel.app/",
+   "twitter": "playzapfc",
+   "tokenterminal": null,
+   "tracked": false,
+   "chain": "starknet",
+   "contracts": [],
+   "note": "No public contract addresses yet."
+  },
+  {
+   "slug": "gaffer",
+   "name": "Gaffer",
+   "cat": "Sports / Fantasy",
+   "status": "live",
+   "desc": "Football management & fantasy strategy onchain.",
+   "logo": "assets/logos/gaffer.jpg",
+   "art": "assets/art/web/gaffer.webp",
+   "website": "https://playgaffer.xyz/",
+   "twitter": "Play_Gaffer",
+   "tokenterminal": null,
+   "tracked": true,
+   "chain": "starknet",
+   "contracts": [
+    {
+     "address": "0x6d774e3762e34538ac743f668c228cf49f6824b0bf3b34b8e0a159e92d20062",
+     "label": "Gaffer League Vault V5",
+     "source": "OLI label (growthepie)",
+     "events": 10
+    },
+    {
+     "address": "0x26f9aa5945ca12659d1fe4cf9bcf732049d9e03cc9c9282f4b26c9a8978843b",
+     "label": "Gaffer League Vault V4",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x3dcf0ebba29b6912c239ed02e7f7b3e0d3e5df82f53d54a5507dc24738ce419",
+     "label": "Gaffer League Vault",
+     "source": "manual",
+     "events": 0
+    }
+   ],
+   "note": null,
+   "compare": {
+    "growthepie": {
+     "owner": "gaffer",
+     "updated": "2026-12-07 05:30:36",
+     "tx_30d": 0,
+     "prev_tx_30d": 5,
+     "wallets_30d": 1,
+     "prev_wallets_30d": 5
+    }
+   },
+   "weekly": [
+    {
+     "start": "2026-11-09",
+     "end": "2026-11-16",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-16",
+     "end": "2026-11-23",
+     "tx": 6,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-30",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-07",
+     "tx": 4,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-14",
+     "tx": 0,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "monthly": [
+    {
+     "start": "2026-11-01",
+     "end": "2026-12-01",
+     "tx": 6,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2027-01-01",
+     "tx": 4,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "daily": [
+    {
+     "day": "2026-11-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-02",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-03",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-04",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-05",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-07",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-08",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-09",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-10",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-11",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-12",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-13",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-14",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-15",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-16",
+     "tx": 3,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-17",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-18",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-19",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-20",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-21",
+     "tx": 3,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-22",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-23",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-24",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-25",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-26",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-27",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-28",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-29",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-30",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-02",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-03",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-04",
+     "tx": 3,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-05",
+     "tx": 1,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-07",
+     "tx": 0,
+     "wallets": null
+    }
+   ],
+   "updated_through": "2026-12-07T13:44:03.000Z"
+  },
+  {
+   "slug": "realms-frontier",
+   "name": "Realms: Frontier",
+   "cat": "Strategy / MMO",
+   "status": "new",
+   "desc": "Fully onchain realm strategy: build, explore and lead expeditions.",
+   "logo": "assets/logos/realms-frontier.jpg",
+   "art": "assets/art/web/realms-frontier.webp",
+   "website": "https://play.realms.party/",
+   "twitter": "LootRealms",
+   "tokenterminal": "realms",
+   "tracked": true,
+   "chain": "realms-shard",
+   "contracts": [],
+   "note": null,
+   "herald_mode": "frontier",
+   "weekly": [
+    {
+     "start": "2026-11-09",
+     "end": "2026-11-16",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-11-16",
+     "end": "2026-11-23",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-30",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-07",
+     "tx": 145987,
+     "wallets": null,
+     "shard_tx": 145987,
+     "final": true
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-14",
+     "tx": 22396,
+     "wallets": null,
+     "shard_tx": 22396,
+     "final": false
+    }
+   ],
+   "monthly": [
+    {
+     "start": "2026-11-01",
+     "end": "2026-12-01",
+     "tx": 0,
+     "wallets": null,
+     "shard_tx": 0,
+     "final": true
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2027-01-01",
+     "tx": 168383,
+     "wallets": null,
+     "shard_tx": 168383,
+     "final": false
+    }
+   ],
+   "daily": [
+    {
+     "day": "2026-12-02",
+     "tx": 6746,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-03",
+     "tx": 22734,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-04",
+     "tx": 31709,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-05",
+     "tx": 42326,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-06",
+     "tx": 42472,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-07",
+     "tx": 22396,
+     "wallets": null
+    }
+   ],
+   "shard": {
+    "source": "herald",
+    "url": "https://herald.realms.party",
+    "confirmed_block": 452089,
+    "players": 714,
+    "realms": 714,
+    "games": [
+     {
+      "game_id": 1,
+      "name": "frontier-1796212800",
+      "status": "Live",
+      "day_index": 6,
+      "players": 714,
+      "realms": 714,
+      "tx_total": 168383,
+      "aspect_members": {
+       "1": 178,
+       "2": 229,
+       "3": 150,
+       "4": 157
+      },
+      "start": 1796212800,
+      "end": 1799092800
+     }
+    ]
+   },
+   "updated_through": "2026-12-07T13:50:19.665Z"
+  },
+  {
+   "slug": "realms-blitz",
+   "name": "Realms Blitz",
+   "cat": "Strategy / MMO",
+   "status": "new",
+   "desc": "Fast two-hour matches on Realms Eternum mechanics.",
+   "logo": "assets/logos/realms-blitz.svg",
+   "art": null,
+   "website": "https://realms.world/blitz",
+   "twitter": "LootRealms",
+   "tokenterminal": "realms",
+   "tracked": true,
+   "chain": "starknet",
+   "contracts": [
+    {
+     "address": "0x5c6d0020a9927edca9ddc984b97305439c0b32a1ec8d3f0eaf6291074cc9799",
+     "label": "World",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x6526c84034e315a041155537e077ef3da4f4c44316ab2b7ae73bc86659ace6a",
+     "label": "World Game 12",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x2f5f11eb9d866f9dcc6274658e50e0f824657c2c1ebaad5efdf6b856b1be26a",
+     "label": "World Game 5",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x51f388644528e3e1fa69ea5914191d89582aa7f4ba8c9a5064e6c1c778da3d1",
+     "label": "World Game 11",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x7b4002224d0db57e138dc414f4ab7b83324adc5c8cd1fca49a388676ac1c6a7",
+     "label": "World Game 9",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x251c39a00b7c58faea61727e24ded368011454c7358ee4c658b4e82fb2400d3",
+     "label": "World Game 7",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x7ea9f26391317bae952ade0ef07d7ab23c934d42eb73a682d50f2d4a21ac4da",
+     "label": "World Game 8",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x57fd694ed6dc01062e46f205412f57542b61c29ce12f4f574a0377819f3eac5",
+     "label": "World Game 10",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x6b8b84cb778269650db162ff531a42ac314463ae59e1bbcd577fae726102276",
+     "label": "World Game 6",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x647cb65c7a4ccbf7c97d32e077a150476f6f25bbed925c34b25d4363b572895",
+     "label": "TroopMovementSystems Game 11",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x7d8b197e6718d53ab7a4f9fd20d1badc5a10c12f5265248dd0f3702d7ea89dd",
+     "label": "TroopMovementSystems Game 9",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x4b32dabda14868deeb1f8fa86fd3a70ddfec9ab37410ea34624414002ad3140",
+     "label": "TroopMovementSystems Game 5",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    }
+   ],
+   "note": null,
+   "compare": {
+    "growthepie": {
+     "owner": "realms-eternum",
+     "updated": "2026-12-07 05:30:36",
+     "tx_30d": 2132,
+     "prev_tx_30d": 2267,
+     "wallets_30d": 614,
+     "prev_wallets_30d": 705
+    }
+   },
+   "herald_mode": "blitz",
+   "weekly": [
+    {
+     "start": "2026-11-09",
+     "end": "2026-11-16",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-16",
+     "end": "2026-11-23",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-30",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-07",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-14",
+     "tx": 0,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "monthly": [
+    {
+     "start": "2026-11-01",
+     "end": "2026-12-01",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2027-01-01",
+     "tx": 0,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "daily": [
+    {
+     "day": "2026-11-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-02",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-03",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-04",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-05",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-07",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-08",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-09",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-10",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-11",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-12",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-13",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-14",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-15",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-16",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-17",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-18",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-19",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-20",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-21",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-22",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-23",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-24",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-25",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-26",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-27",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-28",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-29",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-30",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-02",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-03",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-04",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-05",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-07",
+     "tx": 0,
+     "wallets": null
+    }
+   ],
+   "updated_through": "2026-12-07T13:44:03.000Z"
+  },
+  {
+   "slug": "stakewars",
+   "name": "StakeWars",
+   "cat": "Strategy / MMO",
+   "status": "new",
+   "desc": "STRK delegation strategy: claim sectors, compete for territory.",
+   "logo": "assets/logos/stakewars.jpg",
+   "art": null,
+   "website": "https://stakewars.gg/",
+   "twitter": "stake_wars",
+   "tokenterminal": null,
+   "tracked": false,
+   "chain": "starknet",
+   "contracts": [],
+   "note": "No public contract addresses yet."
+  },
+  {
+   "slug": "loot-survivor",
+   "name": "Loot Survivor",
+   "cat": "Roguelike / Dungeon",
+   "status": "live",
+   "desc": "Dungeon crawler with real permadeath.",
+   "logo": "assets/logos/loot-survivor.png",
+   "art": "assets/art/loot.png",
+   "website": "https://www.deathmountain.gg/",
+   "twitter": "LootSurvivor",
+   "tokenterminal": "loot-survivor",
+   "tracked": true,
+   "chain": "starknet",
+   "contracts": [
+    {
+     "address": "0x23f86f5b4702f6ba114b82fb73448c58aad8f37a28b508b80bf129ee1edc405",
+     "label": "Death Mountain Core",
+     "source": "OLI label (growthepie)",
+     "events": 5038
+    },
+    {
+     "address": "0x539d24dfdaa2866d975fa93db501b971c08786f2c88e719800be39903e43bbc",
+     "label": "Loot Survivor Dungeon",
+     "source": "OLI label (growthepie)",
+     "events": 1
+    },
+    {
+     "address": "0x26aa88895cfd078bc16e9f089703c70ea492c778a48b55b7f58ad6f6eb134d6",
+     "label": "Death Mountain - Exploration",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x3cafe867e9f5dc7ccf73471b98c1d6d6d54804744cef9626accd217b6ad1dd2",
+     "label": "Game Core v2",
+     "source": "OLI label (growthepie)",
+     "events": 574340
+    },
+    {
+     "address": "0x45b55409c6b5000132211a1c03dab1ae71ea2e51b53b3796f040b80850ec959",
+     "label": "Death Mountain - Battle",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x48490fa26e9916d13ea03a9ac7e205f9301bbbe2ae2b2b8369b59bf2962ca44",
+     "label": "Market",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x6a33a060f20eda810d3d8f6a10038b2780c1b87b39cfaca09ad3b1e06476ef5",
+     "label": "Stat Upgrades",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x65406785f89adb4c9f9b22d08358951ca78b2f952d7e5d0eab9e643872e9c8a",
+     "label": "Gigaverse Dungeon",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x46db77f066f1bec5ae53d2cf3686a262f308eb904e6b426251bcdf3a6bf34f0",
+     "label": "Loot survivor - Greed Dungeon",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x445ba9a79934e2f330e5bcda102ca29b9e03284840c36e5804f2a24a808f5a7",
+     "label": "Inventory",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x452810188c4cb3aebd63711a3b445755bc0d6c4f27b923fdd99b1a118858136",
+     "label": "Dungeon Ticket",
+     "source": "OLI label (growthepie)",
+     "events": 15694
+    },
+    {
+     "address": "0x11afdfce6a8c4514c542f57f9ec91a9076784e229df55e1a3d6ec4f9c40183b",
+     "label": "Game Core v2",
+     "source": "OLI label (growthepie)",
+     "events": 3750
+    },
+    {
+     "address": "0x12ac35cf5112dd1bacd2f1e7342eb5951566262ab52c3c7dddd2b9a77840741",
+     "label": "Greed Run v2 Dungeon",
+     "source": "OLI label (growthepie)",
+     "events": 857
+    },
+    {
+     "address": "0x6179f1c747672c08861da1df3b167eb337cba403778345db2aa9840cc3deb86",
+     "label": "Game Core v2",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0xbcda5aa421e6ea01a9917839551db741eb260713cd35c6a8e6f1a1293fd0a5",
+     "label": "Dungeon Entry",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x4427c2cdd82bf2283deb39aa939e1ad61051ab932e0de714032fbe22ed0a419",
+     "label": "Loot Survivor - Ducky Dungeon",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x7875d8593815772a6def22f7e2fe23961253d734d400c827b57907c12dfccd3",
+     "label": "OPUS Yield Dungeon",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x75ca042091b8e1418d0510b8d6519a89222ef5f7bbceb0ff760bb3c62c98174",
+     "label": "Beast Mode",
+     "source": "OLI label (growthepie)",
+     "events": 10916
+    },
+    {
+     "address": "0x3a664e858b0ae32105a7c433d23bf5f03a4a9237e66143b902c4684333e962e",
+     "label": "Loot Survivor Yield",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x235fe8597adebb8cc6251797de251ba9fb95d9f13ecc53b8eb2734badf7df37",
+     "label": "Super Death Mountain Game Core Legacy",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x45a1ef5f00a8b00e526d36a1d021b786db25ecf779e3fce391009571ead7fb9",
+     "label": "Cambria Dungeon",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x337e25669f6cc7b81a507ebe0d908249cacad9b6e2c0fa43fecb6b6b04b109e",
+     "label": "Karats Dungeon",
+     "source": "OLI label (growthepie)",
+     "events": 17
+    },
+    {
+     "address": "0x3fc7ecd6d577daa1ee855a9fa13a914d01acda06715c9fc74f1ee1a5e346a01",
+     "label": "AdventurerSystems DeathMountain",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x5e2dfbdc3c193de629e5beb116083b06bd944c1608c9c793351d5792ba29863",
+     "label": "DeathMountain",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x4c386505ce1cc0be91e7ae8727c9feec66692a92c851b01e7f764ea0143dbe4",
+     "label": "LootSystems DeathMountain",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x6e9c39be20dee2800407fe6cb22214a96a71d339940d6f21fcb354604b6cc7e",
+     "label": "Provable Games Registry",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x6f7c4350d6d5ee926b3ac4fa0c9c351055456e75c92227468d84232fc493a9c",
+     "label": "Death Mountain",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x3caf941b916a83550d8f6325802e0cb686c9a0c8b30a23fb9df531ae24d12d0",
+     "label": "SettingSystems",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x661b36ebfb5cda0d6b63053bfe76766de5827c75dda339ce05b2f8edaa54687",
+     "label": "Raid Boss Dungeon",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x74abc15c0ddef39bdf1ede2a643c07968d3ed5bacb0123db2d5b7154fbb35c7",
+     "label": "BeastSystems",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    }
+   ],
+   "note": null,
+   "compare": {
+    "growthepie": {
+     "owner": "lootsurvivor-provable-games",
+     "updated": "2026-12-07 05:30:36",
+     "tx_30d": 357908,
+     "prev_tx_30d": 192264,
+     "wallets_30d": 614,
+     "prev_wallets_30d": 673
+    }
+   },
+   "weekly": [
+    {
+     "start": "2026-11-09",
+     "end": "2026-11-16",
+     "tx": 88515,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-16",
+     "end": "2026-11-23",
+     "tx": 81662,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-30",
+     "tx": 99741,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-07",
+     "tx": 63297,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-14",
+     "tx": 3464,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "monthly": [
+    {
+     "start": "2026-11-01",
+     "end": "2026-12-01",
+     "tx": 313195,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2027-01-01",
+     "tx": 59615,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "daily": [
+    {
+     "day": "2026-11-01",
+     "tx": 784,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-02",
+     "tx": 3024,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-03",
+     "tx": 5321,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-04",
+     "tx": 5306,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-05",
+     "tx": 5975,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-06",
+     "tx": 4552,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-07",
+     "tx": 6390,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-08",
+     "tx": 4779,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-09",
+     "tx": 12246,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-10",
+     "tx": 14758,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-11",
+     "tx": 11492,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-12",
+     "tx": 12952,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-13",
+     "tx": 11945,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-14",
+     "tx": 12117,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-15",
+     "tx": 13005,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-16",
+     "tx": 11710,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-17",
+     "tx": 13983,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-18",
+     "tx": 10699,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-19",
+     "tx": 11770,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-20",
+     "tx": 14003,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-21",
+     "tx": 10317,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-22",
+     "tx": 9180,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-23",
+     "tx": 9471,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-24",
+     "tx": 12348,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-25",
+     "tx": 27456,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-26",
+     "tx": 16751,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-27",
+     "tx": 14815,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-28",
+     "tx": 10340,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-29",
+     "tx": 8560,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-30",
+     "tx": 7146,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-01",
+     "tx": 10125,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-02",
+     "tx": 10589,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-03",
+     "tx": 9086,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-04",
+     "tx": 13318,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-05",
+     "tx": 7312,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-06",
+     "tx": 5721,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-07",
+     "tx": 3464,
+     "wallets": null
+    }
+   ],
+   "updated_through": "2026-12-07T13:44:03.000Z"
+  },
+  {
+   "slug": "jokers-of-neon",
+   "name": "Jokers of Neon",
+   "cat": "Card Games",
+   "status": "live",
+   "desc": "Poker strategy with combos & weekly leagues.",
+   "logo": "assets/logos/jokers-of-neon.jpg",
+   "art": null,
+   "website": "https://jokersofneon.com/",
+   "twitter": "jokers_of_neon",
+   "tokenterminal": "jokers-of-neon",
+   "tracked": true,
+   "chain": "starknet",
+   "contracts": [
+    {
+     "address": "0x150eedfa3936bf5c4f402bcbfc96a973c7407d6214d0d405a9b4d6eb8567ce8",
+     "label": "Jokers of Neon Cards World",
+     "source": "OLI label (growthepie)",
+     "events": 6979
+    },
+    {
+     "address": "0x39c8aff3ceda2fffddf0ac20a94c465de6c0020372d43d225cf83655ef99477",
+     "label": "Profile World",
+     "source": "OLI label (growthepie)",
+     "events": 3064
+    },
+    {
+     "address": "0x321dd8e65b5ea0f6a6e4904abe83a23bf114c000d2dd7dab53a484d6c29c06e",
+     "label": "Jokers of Neon Permissions World",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x28dbc1aaeb2457587231422d94d30c304d4f7442e6711adf381e7deb5a78a2f",
+     "label": "Jokers of Neon Permissions",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x7816e1b49920be0a169bbfa5991474ce78103ed54935f966893065f8284ecad",
+     "label": "Permission System",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x5d07d9f64be843eb189f898200ab5ed66663d2db5523ce6f90b43654462ee66",
+     "label": "Profile System",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x6b734db9fd1244f26622204a89dc6e212620f1413ec8cbc46f2c0bb53fc7deb",
+     "label": "XP System",
+     "source": "OLI label (growthepie)",
+     "events": 502
+    },
+    {
+     "address": "0x4ddbbab7aa237c1b73c931b6f836ded6036f5e12d4898fccdcde81d494f7956",
+     "label": "Jokers of Neon: Cards",
+     "source": "OLI label (growthepie)",
+     "events": 855
+    },
+    {
+     "address": "0x6968a95fcffb72eac37e0df879cfa0ccae866ad3ad28c8bdd93ecc727b839da",
+     "label": "Progression System",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    },
+    {
+     "address": "0x315572ea5bc40c02a9126e01c8d5be2a033125bc3fb154c73d8220af132f1dd",
+     "label": "Season System",
+     "source": "OLI label (growthepie)",
+     "events": 0
+    }
+   ],
+   "note": null,
+   "compare": {
+    "growthepie": {
+     "owner": "jokersofneon",
+     "updated": "2026-12-07 05:30:36",
+     "tx_30d": 4811,
+     "prev_tx_30d": 14413,
+     "wallets_30d": 15,
+     "prev_wallets_30d": 18
+    }
+   },
+   "weekly": [
+    {
+     "start": "2026-11-09",
+     "end": "2026-11-16",
+     "tx": 254,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-16",
+     "end": "2026-11-23",
+     "tx": 259,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-30",
+     "tx": 167,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-07",
+     "tx": 194,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-14",
+     "tx": 2,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "monthly": [
+    {
+     "start": "2026-11-01",
+     "end": "2026-12-01",
+     "tx": 1195,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2027-01-01",
+     "tx": 185,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "daily": [
+    {
+     "day": "2026-11-01",
+     "tx": 100,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-02",
+     "tx": 71,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-03",
+     "tx": 55,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-04",
+     "tx": 78,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-05",
+     "tx": 57,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-06",
+     "tx": 61,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-07",
+     "tx": 26,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-08",
+     "tx": 56,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-09",
+     "tx": 32,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-10",
+     "tx": 85,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-11",
+     "tx": 29,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-12",
+     "tx": 32,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-13",
+     "tx": 28,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-14",
+     "tx": 19,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-15",
+     "tx": 29,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-16",
+     "tx": 4,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-17",
+     "tx": 16,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-18",
+     "tx": 36,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-19",
+     "tx": 60,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-20",
+     "tx": 44,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-21",
+     "tx": 16,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-22",
+     "tx": 83,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-23",
+     "tx": 17,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-24",
+     "tx": 17,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-25",
+     "tx": 24,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-26",
+     "tx": 9,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-27",
+     "tx": 20,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-28",
+     "tx": 18,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-29",
+     "tx": 62,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-30",
+     "tx": 11,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-01",
+     "tx": 56,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-02",
+     "tx": 13,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-03",
+     "tx": 60,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-04",
+     "tx": 11,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-05",
+     "tx": 37,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-06",
+     "tx": 6,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-07",
+     "tx": 2,
+     "wallets": null
+    }
+   ],
+   "updated_through": "2026-12-07T13:44:03.000Z"
+  },
+  {
+   "slug": "blob-arena",
+   "name": "Blob Arena",
+   "cat": "Action / PvP",
+   "status": "live",
+   "desc": "Creature battles & community tournaments.",
+   "logo": "assets/logos/blob-arena.jpg",
+   "art": null,
+   "website": "https://blobarena.xyz/",
+   "twitter": "BlobArena",
+   "tokenterminal": "blob-arena",
+   "tracked": true,
+   "chain": "starknet",
+   "contracts": [
+    {
+     "address": "0x2d26295d6c541d64740e1ae56abc079b82b22c35ab83985ef8bd15dc0f9edfb",
+     "label": "BlobArenaWorld",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x674562426ddac305e5c53ed51004b7fce77bde3dc9a1ce562e1f6093e4f33c6",
+     "label": "Classic Arcade",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x23fcd0927479d5d1c2b1ff8bde1c6689616669c9bee66f5153b26dc3a33b282",
+     "label": "AMMA Arcade",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x3d849c6271bdf30998bdba5e69100ff94f7d580d14c055fd771f58545552644",
+     "label": "Classic Blobert",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x325921b454d1831ba13ee61dd3148cbd4b7dfeec2449ab60ce2d8bb09b7218e",
+     "label": "AMMA Blobert",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x4a242618b91bbb259d264fca06637947fda4caae1c9925b9f65188c1a7d7006",
+     "label": "PVP",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x1bf9ad4efcfc9cdeefd3914960cd1e6ed9fd9e7d6c7a86243563b406ba462a1",
+     "label": "Lobby",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x1e504ea3737de2a383b4cc42a13485f5fb1ecd20aea9bd4b10dbd7bff15fc3a",
+     "label": "Blobert Actions",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x698f85f3494edaa9e508644abf2643195385481fe8eaf2abfeb31f2fd13ec62",
+     "label": "Betsy World BA",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x5eaaf114decac5ed2ed527328ef744683bdb16e52f8d0569f1ce35565e531e6",
+     "label": "Betsy World",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0xd8a5b999fd610c1b7133e17a656206be7f7f722429e0dd5caf4eb68fe3aeda",
+     "label": "Game Actions",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x2a00f2c6baf1bfa9c013ebd50376e2aa5dc7dfec45b4fe43038e2562b47c113",
+     "label": "Betsy Bet BA",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    }
+   ],
+   "note": null,
+   "compare": {
+    "growthepie": {
+     "owner": "blob-arena",
+     "updated": "2026-12-07 05:30:36",
+     "tx_30d": 0,
+     "prev_tx_30d": 0,
+     "wallets_30d": 0,
+     "prev_wallets_30d": 0
+    }
+   },
+   "weekly": [
+    {
+     "start": "2026-11-09",
+     "end": "2026-11-16",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-16",
+     "end": "2026-11-23",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-30",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-07",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-14",
+     "tx": 0,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "monthly": [
+    {
+     "start": "2026-11-01",
+     "end": "2026-12-01",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2027-01-01",
+     "tx": 0,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "daily": [
+    {
+     "day": "2026-11-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-02",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-03",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-04",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-05",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-07",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-08",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-09",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-10",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-11",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-12",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-13",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-14",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-15",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-16",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-17",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-18",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-19",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-20",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-21",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-22",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-23",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-24",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-25",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-26",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-27",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-28",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-29",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-30",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-02",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-03",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-04",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-05",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-07",
+     "tx": 0,
+     "wallets": null
+    }
+   ],
+   "updated_through": "2026-12-07T13:44:03.000Z"
+  },
+  {
+   "slug": "corsair",
+   "name": "Corsair",
+   "cat": "Action / PvP",
+   "status": "new",
+   "desc": "Pirate turn-based adventure with daily challenges.",
+   "logo": "assets/logos/corsair.jpg",
+   "art": "assets/art/web/corsair.webp",
+   "website": "https://corsair.game/",
+   "twitter": "PlayCorsair",
+   "tokenterminal": null,
+   "tracked": true,
+   "chain": "starknet",
+   "contracts": [
+    {
+     "address": "0x1396d5df31922799610a9710bc69c5cb59c3427b400403d43c198de5d0003e3",
+     "label": "Scores",
+     "source": "OLI label (growthepie)",
+     "events": 4
+    }
+   ],
+   "note": null,
+   "compare": {
+    "growthepie": {
+     "owner": "playcorsair",
+     "updated": "2026-12-07 05:30:36",
+     "tx_30d": 5,
+     "prev_tx_30d": 33,
+     "wallets_30d": 1,
+     "prev_wallets_30d": 1
+    }
+   },
+   "weekly": [
+    {
+     "start": "2026-11-09",
+     "end": "2026-11-16",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-16",
+     "end": "2026-11-23",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-30",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-07",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-14",
+     "tx": 0,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "monthly": [
+    {
+     "start": "2026-11-01",
+     "end": "2026-12-01",
+     "tx": 4,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2027-01-01",
+     "tx": 0,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "daily": [
+    {
+     "day": "2026-11-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-02",
+     "tx": 2,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-03",
+     "tx": 1,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-04",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-05",
+     "tx": 1,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-07",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-08",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-09",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-10",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-11",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-12",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-13",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-14",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-15",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-16",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-17",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-18",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-19",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-20",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-21",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-22",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-23",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-24",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-25",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-26",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-27",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-28",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-29",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-30",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-02",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-03",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-04",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-05",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-07",
+     "tx": 0,
+     "wallets": null
+    }
+   ],
+   "updated_through": "2026-12-07T13:44:03.000Z"
+  },
+  {
+   "slug": "starkorbs",
+   "name": "StarkOrbs",
+   "cat": "Puzzle / Casual",
+   "status": "new",
+   "desc": "Match, connect, clear orbs across onchain levels.",
+   "logo": "assets/logos/starkorbs.jpg",
+   "art": "assets/art/starkorbs.png",
+   "website": "https://playstark.vercel.app/",
+   "twitter": "orbstark",
+   "tokenterminal": null,
+   "tracked": false,
+   "chain": "starknet",
+   "contracts": [],
+   "note": "No public contract addresses yet."
+  },
+  {
+   "slug": "hidden",
+   "name": "Hidden",
+   "cat": "Puzzle / Casual",
+   "status": "beta",
+   "desc": "Private 1v1 wagered games with STRK20 shielded stakes.",
+   "logo": "assets/logos/hidden.jpg",
+   "art": "assets/art/hidden.png",
+   "website": "https://hidden-starknet.vercel.app/",
+   "twitter": "hidden_games_",
+   "tokenterminal": null,
+   "tracked": false,
+   "chain": "starknet",
+   "contracts": [],
+   "note": "Private by design: stakes and moves are shielded, so public counts are not available."
+  },
+  {
+   "slug": "escape-saylor",
+   "name": "Escape Saylor",
+   "cat": "Puzzle / Casual",
+   "status": "live",
+   "desc": "Mobile chase game: outrun a billionaire. Parody.",
+   "logo": "assets/logos/saylor.jpg",
+   "art": "assets/art/escapesaylor.jpg",
+   "website": "https://t.co/VUx9jwqIx2",
+   "twitter": "EscapeSaylor",
+   "tokenterminal": null,
+   "tracked": false,
+   "chain": "starknet",
+   "contracts": [],
+   "note": "No public contract addresses yet."
+  },
+  {
+   "slug": "art-peace",
+   "name": "ART/PEACE",
+   "cat": "Creative / Social",
+   "status": "live",
+   "desc": "Collaborative onchain pixel canvas.",
+   "logo": "assets/logos/art-peace.jpg",
+   "art": "assets/art/art-peace.png",
+   "website": "https://art-peace.net/",
+   "twitter": "art_peace_sn",
+   "tokenterminal": null,
+   "tracked": true,
+   "chain": "starknet",
+   "contracts": [
+    {
+     "address": "0x2458a105b42db469fb1f8b35ab3ce126dab5a0881ad3c2bbf36bec0a34168c5",
+     "label": "Canvas",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x67883deb1c1cb60756eb6e60d500081352441a040d5039d0e4ce9fed35d68c1",
+     "label": "ArtPeace Round 2",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    },
+    {
+     "address": "0x384e5fa826e1151715dbc3df0bd1b3aaec234dfc344394d02c39b670e354c48",
+     "label": "ArtPeace Round 1",
+     "source": "OLI label (growthepie), quiet",
+     "events": 0
+    }
+   ],
+   "note": null,
+   "compare": {
+    "growthepie": {
+     "owner": "art-peace",
+     "updated": "2026-12-07 05:30:36",
+     "tx_30d": 0,
+     "prev_tx_30d": 0,
+     "wallets_30d": 0,
+     "prev_wallets_30d": 0
+    }
+   },
+   "weekly": [
+    {
+     "start": "2026-11-09",
+     "end": "2026-11-16",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-16",
+     "end": "2026-11-23",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-30",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-07",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-14",
+     "tx": 0,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "monthly": [
+    {
+     "start": "2026-11-01",
+     "end": "2026-12-01",
+     "tx": 0,
+     "wallets": null,
+     "final": true
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2027-01-01",
+     "tx": 0,
+     "wallets": null,
+     "final": false
+    }
+   ],
+   "daily": [
+    {
+     "day": "2026-11-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-02",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-03",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-04",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-05",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-07",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-08",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-09",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-10",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-11",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-12",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-13",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-14",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-15",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-16",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-17",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-18",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-19",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-20",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-21",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-22",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-23",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-24",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-25",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-26",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-27",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-28",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-29",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-11-30",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-01",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-02",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-03",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-04",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-05",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-06",
+     "tx": 0,
+     "wallets": null
+    },
+    {
+     "day": "2026-12-07",
+     "tx": 0,
+     "wallets": null
+    }
+   ],
+   "updated_through": "2026-12-07T13:44:03.000Z"
+  },
+  {
+   "slug": "realmofzee",
+   "name": "Realmofzee",
+   "cat": "Creative / Social",
+   "status": "new",
+   "desc": "Treasure hunt: hide or seek treasures, earn weekly rewards.",
+   "logo": "assets/logos/realms.jpg",
+   "art": "assets/art/realmsofzee.jpg",
+   "website": null,
+   "twitter": "realmofzeegame",
+   "tokenterminal": null,
+   "tracked": false,
+   "chain": "starknet",
+   "contracts": [],
+   "note": "No public contract addresses yet."
+  },
+  {
+   "slug": "axe-arcade",
+   "name": "Axe Arcade",
+   "cat": "Cross-chain",
+   "status": "beta",
+   "desc": "Multiplayer survival with NFT trait gating.",
+   "logo": "assets/logos/axe.jpg",
+   "art": "assets/art/web/axe.webp",
+   "website": "https://axe.schizod.io/",
+   "twitter": "schizodio",
+   "tokenterminal": null,
+   "tracked": false,
+   "chain": "starknet",
+   "contracts": [],
+   "note": "Cross-chain game: no Starknet contract addresses published yet."
+  }
+ ]
+}

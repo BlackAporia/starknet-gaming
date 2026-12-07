@@ -637,7 +637,7 @@ function drawMain(kind, list, open) {
   const ser = topSeries(kind, list, "tx", 7);
   const partial = open ? list.length - 1 : -1;
   const lg = $("#lg-main");
-  const draw = () => bars(el, { labels: list.map(p => periodLabel(p, kind)), series: ser.filter(s => !state.hidden.has(s.slug)), partial, title: "Transactions per period by game", tipTitle: i => periodRange(list[i], kind) });
+  const draw = () => bars(el, { labels: list.map(p => periodLabel(p, kind)), series: ser.filter(s => !state.hidden.has(s.slug)), partial, height: innerWidth > 1080 ? 520 : 280, title: "Transactions per period by game", tipTitle: i => periodRange(list[i], kind) });
   lg.innerHTML = ser.map(s => `<button type="button" data-s="${esc(s.slug)}" aria-pressed="${!state.hidden.has(s.slug)}"><i style="background:${s.color}"></i>${esc(s.name)}</button>`).join("");
   lg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const s = b.dataset.s; state.hidden.has(s) ? state.hidden.delete(s) : state.hidden.add(s); b.setAttribute("aria-pressed", !state.hidden.has(s)); draw(); }));
   draw();
