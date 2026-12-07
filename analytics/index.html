@@ -398,7 +398,8 @@ const statusChip = s => `<span class="chip ${s === "live" ? "live" : s === "beta
 
 /* ---------- data helpers ---------- */
 const games = () => state.data?.games || [];
-const tracked = () => games().filter(g => g.tracked && (g[state.period] || []).length);
+const hasData = g => !!(g.tracked && ((g.weekly || []).length || (g.monthly || []).length));
+const tracked = () => games().filter(g => hasData(g) && (g[state.period] || []).length);
 const periodsOf = kind => {
   const set = new Map();
   for (const g of games()) for (const p of g[kind] || []) if (!set.has(p.start)) set.set(p.start, { start: p.start, end: p.end });
@@ -697,13 +698,13 @@ function drawFrontierMini() {
   draw(); onResize(draw);
 }
 function untrackedCard() {
-  const u = games().filter(g => !g.tracked);
+  const u = games().filter(g => !hasData(g));
   if (!u.length) return "";
   return `<section class="card" style="--d:.35s;margin-top:16px">
     <div class="card-head"><div><h2>Not read onchain yet</h2><p>These games have no public contract addresses we can read. Builders: send us your contracts and they go live on the next update.</p></div>
     <a class="btn btn-ghost btn-sm" href="https://t.me/Starknet_Gaming" target="_blank" rel="noopener">Send contracts ↗</a></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px">
-      ${u.map(g => `<div style="display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px">${gameCell(g, "")}<span class="muted" style="font-size:12.5px;margin-left:auto;max-width:150px;text-align:right">${esc(g.note || "No public contracts yet.")}</span></div>`).join("")}
+      ${u.map(g => `<div style="display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px">${gameCell(g, "")}<span class="muted" style="font-size:12.5px;margin-left:auto;max-width:150px;text-align:right">${esc(g.note || g.shard?.note || "No public contracts yet.")}</span></div>`).join("")}
     </div></section>`;
 }
 
@@ -787,7 +788,7 @@ function compareTable() {
 function viewGames(v) {
   const kind = state.period, { cur, prev, list } = lastFull(kind);
   const word = kindWord();
-  const sorted = [...games()].sort((a, b) => (b.tracked - a.tracked) || ((cur ? val(b, kind, cur.start, "tx") || 0 : 0) - (cur ? val(a, kind, cur.start, "tx") || 0 : 0)));
+  const sorted = [...games()].sort((a, b) => (hasData(b) - hasData(a)) || ((cur ? val(b, kind, cur.start, "tx") || 0 : 0) - (cur ? val(a, kind, cur.start, "tx") || 0 : 0)));
   v.innerHTML = headHTML({ kicker: `${games().length} games`, title: `Every game, <span class="hot">onchain</span>`, lead: `The full starknet-gaming.com registry. Games with public contracts show their last full ${word}; the rest say what is missing.` }) +
   `<section class="grid ggrid">${sorted.map((g, i) => {
     const tx = cur ? val(g, kind, cur.start, "tx") : null, ptx = prev ? val(g, kind, prev.start, "tx") : null, w = cur ? walletsOf(g, kind, cur.start) : null;
@@ -796,8 +797,8 @@ function viewGames(v) {
       <div class="gban">${ban}${statusChip(g.status)}</div>
       <div class="gbody">${g.logo ? `<img class="av${isSvg(g.logo) ? " fit-contain" : ""}" src="${esc(asset(g.logo))}" alt="" loading="lazy">` : ""}
         <div><h3>${esc(g.name)}</h3><div class="cat">${esc(g.cat)}</div></div>
-        ${g.tracked && cur ? `<div class="gm"><div><span class="label">${g.shard && w === null ? "Players" : "Wallets"}</span><b>${g.shard && w === null ? fmt(g.shard.players) : full(w)}</b></div><div><span class="label">Tx · ${word}</span><b>${fmt(tx)}</b> ${deltaHTML(change(tx, ptx))}</div></div>
-          <div style="height:30px">${spark(list.map(p => val(g, kind, p.start, "tx")), colorOf(g.slug), 300, 30)}</div>` : `<div class="note">${esc(g.note || "No public contracts yet.")}</div>`}
+        ${hasData(g) && cur ? `<div class="gm"><div><span class="label">${g.shard && w === null ? "Players" : "Wallets"}</span><b>${g.shard && w === null ? fmt(g.shard.players) : full(w)}</b></div><div><span class="label">Tx · ${word}</span><b>${fmt(tx)}</b> ${deltaHTML(change(tx, ptx))}</div></div>
+          <div style="height:30px">${spark(list.map(p => val(g, kind, p.start, "tx")), colorOf(g.slug), 300, 30)}</div>` : `<div class="note">${esc(g.note || g.shard?.note || "No public contracts yet.")}</div>`}
       </div></a>`;
   }).join("")}</section>`;
   bindTools(v);
@@ -815,10 +816,10 @@ function viewGame(v, slug) {
   <section class="ghero">${ban}<div class="in">
     ${g.logo ? `<img class="logo${isSvg(g.logo) ? " fit-contain" : ""}" src="${esc(asset(g.logo))}" alt="">` : ""}
     <div><h1>${esc(g.name)}</h1><p>${esc(g.desc || "")}</p>
-      <div class="meta">${statusChip(g.status)}<span class="chip tag">${esc(g.cat)}</span><span class="chip tag">${g.shard ? "Realms shard · Herald" : g.tracked ? "Starknet mainnet" : "Not tracked yet"}</span></div>
+      <div class="meta">${statusChip(g.status)}<span class="chip tag">${esc(g.cat)}</span><span class="chip tag">${g.shard ? "Realms shard · Herald" : hasData(g) ? "Starknet mainnet" : "Not tracked yet"}</span></div>
       <div class="acts">${g.website ? `<a class="btn btn-primary btn-sm" href="${esc(g.website)}" target="_blank" rel="noopener">Play ↗</a>` : ""}${g.twitter ? `<a class="btn btn-ghost btn-sm" href="https://x.com/${esc(g.twitter)}" target="_blank" rel="noopener">@${esc(g.twitter)}</a>` : ""}${g.tokenterminal ? `<a class="btn btn-ghost btn-sm" href="https://tokenterminal.com/explorer/projects/${esc(g.tokenterminal)}" target="_blank" rel="noopener">Token Terminal ↗</a>` : ""}${g.compare?.growthepie ? `<a class="btn btn-ghost btn-sm" href="https://www.growthepie.com/applications/${esc(g.compare.growthepie.owner)}" target="_blank" rel="noopener">growthepie ↗</a>` : ""}</div>
     </div></div></section>
-  ${!g.tracked ? `<div class="card empty"><b>Not read onchain yet</b>${esc(g.note || "No public contract addresses yet.")}<div style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="https://t.me/Starknet_Gaming" target="_blank" rel="noopener">Send us the contracts ↗</a></div></div>` : `
+  ${!hasData(g) ? `<div class="card empty"><b>Not read onchain yet</b>${esc(g.note || g.shard?.note || "No public contract addresses yet.")}<div style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="https://t.me/Starknet_Gaming" target="_blank" rel="noopener">Send us the contracts ↗</a></div></div>` : `
   <section class="grid kpis">
     ${s ? `
     <div class="card kpi"><div class="label">Players · season</div><div class="v">${full(s.players)}</div><div class="sub">Enrolled in ${esc(s.name || "the season")}</div></div>
@@ -839,7 +840,7 @@ function viewGame(v, slug) {
   <section class="card" style="margin-bottom:16px"><div class="card-head"><div><h2>Daily</h2><p>Last 60 days${g.shard ? " · transactions on the Realms shard" : " · transactions and wallets per UTC day"}</p></div></div><div class="chart" id="ch-g-d"></div></section>
   ${contractsCard(g)}`}`;
   bindTools(v);
-  if (!g.tracked) return;
+  if (!hasData(g)) return;
   const labels = list.map(p => periodLabel(p, kind)), partial = open ? list.length - 1 : -1, c = colorOf(g.slug);
   const drawTx = () => bars($("#ch-g-tx"), { labels, series: [{ name: "Transactions", color: c, values: list.map(p => val(g, kind, p.start, "tx")) }], partial, height: 240, title: "Transactions", tipTitle: i => periodRange(list[i], kind) });
   const drawW = () => $("#ch-g-w") && lines($("#ch-g-w"), { labels, series: [{ name: "Wallets", color: "#ffe2c2", values: list.map(p => val(g, kind, p.start, "wallets")) }], partial, height: 170, title: "Unique wallets", tipTitle: i => periodRange(list[i], kind) });

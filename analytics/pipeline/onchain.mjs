@@ -277,6 +277,14 @@ async function labelledContracts(owner, src) {
       out.set(normAddr(r.address), { address: normAddr(r.address), label, source: "OLI label (growthepie)" });
     }
   }
+  if (!out.size && d.contracts_table && d.contracts_table.max) {
+    const tbl = d.contracts_table.max;
+    const rows = tbl.data.map(row => Object.fromEntries(tbl.types.map((t, i) => [t, row[i]])))
+      .filter(r => r.origin_key === "starknet" && r.main_category_key === "social" && r.sub_category_key === "gaming"
+        && (!inc || inc.test(r.name || "")) && !(exc && exc.test(r.name || "")))
+      .sort((a, b) => (b.txcount || 0) - (a.txcount || 0)).slice(0, 12);
+    for (const r of rows) out.set(normAddr(r.address), { address: normAddr(r.address), label: r.name || "", source: "OLI label (growthepie), quiet" });
+  }
   return [...out.values()];
 }
 
@@ -393,7 +401,9 @@ async function main() {
     if (!Number.isFinite(scanFrom)) scanFrom = today;
     if (args["wallets-from"]) scanFrom = Math.min(scanFrom, tsOf(String(args["wallets-from"])));   // backfill wallets
     const firstRun = !Object.keys(cache.games).length;
-    let walletsFrom = args["wallets-from"] ? tsOf(String(args["wallets-from"])) : (firstRun ? weekStart(nowTs) - 7 * DAY : scanFrom);
+    let lastCached = -Infinity;
+    for (const g of Object.values(cache.games)) for (const k of Object.keys(g)) lastCached = Math.max(lastCached, tsOf(k));
+    let walletsFrom = args["wallets-from"] ? tsOf(String(args["wallets-from"])) : (firstRun ? weekStart(nowTs) - 7 * DAY : Math.max(scanFrom, lastCached));
     walletsFrom = Math.max(walletsFrom, scanFrom);
 
     const dayList = [];
@@ -444,7 +454,10 @@ async function main() {
       const days = cache.games[entry.slug] = cache.games[entry.slug] || {};
       const tx = new Array(dayList.length).fill(0), ws = dayList.map(() => new Set());
       for (const [hsh, di] of txDay) { tx[di]++; const s = snd.get(hsh); if (s) ws[di].add(wid(s)); }
-      dayList.forEach((d, i) => { days[iso(d)] = { tx: tx[i], w: d >= walletsFrom ? [...ws[i]].sort() : null }; });
+      dayList.forEach((d, i) => {
+        const k = iso(d), was = days[k];
+        days[k] = { tx: tx[i], w: d >= walletsFrom ? [...ws[i]].sort() : (was && was.tx === tx[i] ? was.w ?? null : null) };
+      });
 
       const have = Object.keys(days).sort();
       const firstHave = have.length ? tsOf(have[0]) : Infinity;
@@ -492,7 +505,10 @@ async function main() {
     if (!entry.herald_mode || (ONLY && !ONLY.has(entry.slug))) continue;
     const hg = await heraldGames(entry.herald_mode, P);
     if (!hg) continue;
-    if (!hg.games.length) { if (!entry.contracts?.length) entry.shard = { source: "herald", games: [], note: "No live season on the Realms shard right now." }; continue; }
+    if (!hg.games.length) {
+      if (!entry.contracts?.length) { entry.tracked = false; entry.note = entry.note || "No live season on the Realms shard right now."; }
+      continue;
+    }
     const tx = (s, e) => { let t = 0; for (const [day, n] of hg.daily) { const ts = Date.parse(day + "T00:00:00Z") / 1000; if (ts >= s && ts < e) t += n; } return t; };
     const merge = (list, mainnet) => list.map((p, i) => {
       const own = tx(p.start, p.end), base = mainnet?.[i];
