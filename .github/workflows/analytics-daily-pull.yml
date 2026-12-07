@@ -1,12 +1,10 @@
-name: Analytics daily onchain pull
+name: Analytics daily onchain pull (legacy)
 
-# Keeps the /analytics dashboard current without anyone running scripts by hand.
-# Every day at 03:00 UTC it refreshes the current week to date. On Mondays it
-# first finalizes the week that just closed. Re-running is safe: both scripts
-# upsert on (game_id, week_start). Also runnable from the Actions tab.
+# LEGACY: the old Starkscan -> Supabase pull. /analytics no longer reads
+# Supabase; it is fed by analytics-onchain.yml, which reads the game
+# contracts over Starknet RPC every Monday and on the 1st of each month.
+# The daily schedule is switched off; the job can still be run by hand.
 on:
-  schedule:
-    - cron: "0 3 * * *"
   workflow_dispatch: {}
 
 # One onchain job at a time (shared with the backfill) so they never fight

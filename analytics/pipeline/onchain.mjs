@@ -25,8 +25,9 @@
    final and kept; the open week and month are recomputed on each run.
 
    Usage
-     node analytics/pipeline/onchain.mjs [--weeks 12] [--months 6]
+     node analytics/pipeline/onchain.mjs [--weeks 12] [--months 3]
                                          [--only slug,slug] [--full]
+                                         [--wallets-from YYYY-MM-DD]
    Env
      STARKNET_RPC_URL     one or more mainnet RPC URLs, comma separated
                           (default: https://starknet-rpc.publicnode.com)
@@ -37,16 +38,18 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import vm from "node:vm";
+import { createHash } from "node:crypto";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
 const OUT = path.join(ROOT, "analytics/data/onchain.json");
+const CACHE = path.join(ROOT, "analytics/data/days.json");   // per-day counts + hashed wallets of recent days
 const SOURCES = path.join(HERE, "game-sources.json");
 const SITE = path.join(ROOT, "index.html");
 
 const args = parseArgs(process.argv.slice(2));
 const WEEKS = int(args.weeks ?? process.env.ANALYTICS_WEEKS, 12);
-const MONTHS = int(args.months ?? process.env.ANALYTICS_MONTHS, 6);
+const MONTHS = int(args.months ?? process.env.ANALYTICS_MONTHS, 3);
 const DAYS_KEEP = 62;
 const ONLY = args.only ? new Set(String(args.only).split(",")) : null;
 const FULL = !!args.full;
@@ -57,7 +60,7 @@ const GTP = "https://api.growthepie.com/v1";
 const UA = "starknet-gaming-analytics/1.0 (+https://starknet-gaming.com/analytics/)";
 const DAY = 86400;
 const EVENT_CHUNK_BLOCKS = 400_000;   // split long getEvents ranges
-const BATCH = 200;                    // tx lookups per JSON-RPC batch
+const BATCH = 100;                    // tx lookups per JSON-RPC batch (big batches get truncated)
 const ADDR_GROUP = 40;                // contracts per getEvents call
 
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -75,6 +78,9 @@ function parseArgs(a) {
 const slugOf = n => n.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const normAddr = a => { try { return "0x" + BigInt(a).toString(16); } catch { return String(a).toLowerCase(); } };
 const iso = ts => new Date(ts * 1000).toISOString().slice(0, 10);
+const tsOf = day => Date.parse(day + "T00:00:00Z") / 1000;
+/* wallets are stored as short hashes: the cache can rebuild unique counts without listing addresses */
+const wid = a => createHash("sha256").update(a).digest("hex").slice(0, 12);
 
 /* ---------- time periods (UTC) ---------- */
 const nowTs = Math.floor(Date.now() / 1000);
@@ -203,20 +209,38 @@ async function scanEvents(address, from, to, onEvent, onPage) {
 }
 
 /* sender account of each transaction */
+const senderOf = t => { const s = t && (t.sender_address || (t.type === "DEPLOY_ACCOUNT" ? t.contract_address : null)); return s ? normAddr(s) : null; };
+async function lookupBatch(chunk) {
+  // a refused or partial batch is retried as a batch (with a pause), never as 200 single calls
+  for (let attempt = 0; attempt < 6; attempt++) {
+    try {
+      const res = await rpcBatch(chunk.map(h => ({ method: "starknet_getTransactionByHash", params: { transaction_hash: h } })));
+      return chunk.map((h, k) => (res[k] && res[k].result) || null);
+    } catch (e) { await sleep(Math.min(30000, 1500 * 2 ** attempt)); }
+  }
+  return chunk.map(() => null);
+}
 async function sendersOf(hashes) {
   const out = new Map();
-  for (let i = 0; i < hashes.length; i += BATCH) {
-    const chunk = hashes.slice(i, i + BATCH);
-    let res;
-    try { res = await rpcBatch(chunk.map(h => ({ method: "starknet_getTransactionByHash", params: { transaction_hash: h } }))); }
-    catch (e) { res = []; }
-    for (let k = 0; k < chunk.length; k++) {
-      let t = res[k] && res[k].result;
-      if (!t) { try { t = await rpc("starknet_getTransactionByHash", { transaction_hash: chunk[k] }); } catch { t = null; } }
-      const s = t && (t.sender_address || (t.type === "DEPLOY_ACCOUNT" ? t.contract_address : null));
-      out.set(chunk[k], s ? normAddr(s) : null);
+  let size = BATCH, done = 0, nextLog = 10000;
+  const t0 = Date.now();
+  while (done < hashes.length) {
+    const chunk = hashes.slice(done, done + size);
+    const txs = await lookupBatch(chunk);
+    let missing = [];
+    chunk.forEach((h, k) => { if (txs[k]) out.set(h, senderOf(txs[k])); else missing.push(h); });
+    if (missing.length) {
+      if (missing.length > chunk.length / 2) size = Math.max(40, size >> 1);   // the node is struggling: smaller batches
+      const again = await lookupBatch(missing);
+      const still = [];
+      missing.forEach((h, k) => { if (again[k]) out.set(h, senderOf(again[k])); else still.push(h); });
+      for (const h of still) { try { out.set(h, senderOf(await rpc("starknet_getTransactionByHash", { transaction_hash: h }))); } catch { out.set(h, null); } }
+    } else if (size < BATCH) size = Math.min(BATCH, size + 20);
+    done += chunk.length;
+    if (done >= nextLog || done === hashes.length) {
+      log(`    senders ${done}/${hashes.length} (${Math.round(done / Math.max(1, (Date.now() - t0) / 1000))}/s)`);
+      nextLog += 10000;
     }
-    if ((i / BATCH) % 50 === 49) log(`    senders ${Math.min(i + BATCH, hashes.length)}/${hashes.length}`);
   }
   return out;
 }
@@ -340,26 +364,41 @@ async function main() {
     if (src.herald_mode) entry.herald_mode = src.herald_mode;
   }
 
-  /* ---- Starknet mainnet: one shared window and block map for all games ---- */
+  /* ---- Starknet mainnet ----
+     analytics/data/days.json keeps the last DAYS_KEEP days per game: transactions and hashed
+     wallets. Each run reads only the days since the previous run (the last, partial day is read
+     again), so weekly and monthly unique wallets are rebuilt from the cache instead of the chain. */
   if (chainJobs.length) {
     const h = await head();
     log(`RPC ${RPCS[0]}  head block ${h.number} (${new Date(h.ts * 1000).toISOString()})`);
-
-    // earliest period that still has to be computed
+    const cache = FULL ? { games: {} } : await readFile(CACHE, "utf8").then(JSON.parse).catch(() => ({ games: {} }));
+    const today = dayStart(Math.min(nowTs, h.ts));
     const isFinal = (list, start) => list?.some(p => p.start === iso(start) && p.final);
-    // (weekly and monthly lists are checked separately so both stay complete)
-    let windowStart = Infinity;
-    for (const { old } of chainJobs) {
-      for (const p of P.weeks) if (FULL || !isFinal(old?.weekly, p.start)) { windowStart = Math.min(windowStart, p.start); break; }
-      for (const p of P.months) if (FULL || !isFinal(old?.monthly, p.start)) { windowStart = Math.min(windowStart, p.start); break; }
-    }
-    if (!Number.isFinite(windowStart)) windowStart = weekStart(nowTs);
-    const windowEndTs = Math.min(nowTs, h.ts + 1);
 
-    // day boundaries -> blocks
+    // first day to read from the chain
+    let scanFrom = Infinity;
+    for (const { entry, old } of chainJobs) {
+      const days = Object.keys(cache.games[entry.slug] || {}).sort();
+      const last = days.length ? tsOf(days[days.length - 1]) : null;
+      const covered = d => days.length && d >= tsOf(days[0]);
+      for (const list of [[P.weeks, old?.weekly], [P.months, old?.monthly]]) {
+        for (const p of list[0]) {
+          if (!FULL && isFinal(list[1], p.start)) continue;
+          scanFrom = Math.min(scanFrom, covered(p.start) && last !== null ? last : p.start);
+          break;
+        }
+      }
+      if (last !== null) scanFrom = Math.min(scanFrom, last);
+    }
+    if (!Number.isFinite(scanFrom)) scanFrom = today;
+    if (args["wallets-from"]) scanFrom = Math.min(scanFrom, tsOf(String(args["wallets-from"])));   // backfill wallets
+    const firstRun = !Object.keys(cache.games).length;
+    let walletsFrom = args["wallets-from"] ? tsOf(String(args["wallets-from"])) : (firstRun ? weekStart(nowTs) - 7 * DAY : scanFrom);
+    walletsFrom = Math.max(walletsFrom, scanFrom);
+
     const dayList = [];
-    for (let d = windowStart; d < windowEndTs; d += DAY) dayList.push(d);
-    log(`window ${iso(windowStart)} -> now: ${dayList.length} days`);
+    for (let d = scanFrom; d <= today; d += DAY) dayList.push(d);
+    log(`reading ${iso(scanFrom)} -> today (${dayList.length} days), wallets from ${iso(walletsFrom)}`);
     const bounds = [];
     let lo = 0;
     for (const d of dayList) {
@@ -367,7 +406,7 @@ async function main() {
       let hi;
       if (lo > 0) {
         const tlo = await blockTs(lo);
-        const rate = (h.number - lo) / Math.max(1, h.ts - tlo);           // blocks per second
+        const rate = (h.number - lo) / Math.max(1, h.ts - tlo);
         const guess = Math.min(h.number, lo + Math.ceil((d - tlo) * rate * 1.25) + 50);
         if (guess < h.number && await blockTs(guess) >= d) hi = guess;
       }
@@ -381,58 +420,71 @@ async function main() {
     // one pass over the window for all contracts of all games (getEvents takes an address list)
     const byAddr = new Map();
     for (const job of chainJobs) {
-      job.txDay = new Map();                       // tx hash -> day index
+      job.txDay = new Map();
       for (const c of job.entry.contracts) { c.events = 0; byAddr.set(c.address, { job, c }); }
     }
     const addrs = [...byAddr.keys()];
     let pages = 0;
     const t0 = Date.now();
     for (let i = 0; i < addrs.length; i += ADDR_GROUP) {
-      const group = addrs.slice(i, i + ADDR_GROUP);
-      pages += await scanEvents(group, firstBlock, lastBlock, e => {
+      pages += await scanEvents(addrs.slice(i, i + ADDR_GROUP), firstBlock, lastBlock, e => {
         const hit = byAddr.get(normAddr(e.from_address));
         if (!hit) return;
         hit.c.events++;
         if (!hit.job.txDay.has(e.transaction_hash)) hit.job.txDay.set(e.transaction_hash, dayOfBlock(e.block_number));
-      }, (n, ev) => { if (n % 100 === 0) log(`  events: ${n} pages, ${ev} events, ${((Date.now() - t0) / 1000).toFixed(0)}s`); });
+      }, (n, ev) => { if (n % 200 === 0) log(`  events: ${n} pages, ${ev} events, ${((Date.now() - t0) / 1000).toFixed(0)}s`); });
     }
-    const allHashes = new Set();
-    for (const job of chainJobs) for (const hsh of job.txDay.keys()) allHashes.add(hsh);
-    log(`events read: ${pages} pages, ${allHashes.size} transactions across ${chainJobs.length} games in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
-    const snd = allHashes.size ? await sendersOf([...allHashes]) : new Map();
-    log(`senders resolved in ${((Date.now() - t0) / 1000).toFixed(0)}s total`);
+    const need = new Set();
+    for (const job of chainJobs) for (const [hsh, di] of job.txDay) if (dayList[di] >= walletsFrom) need.add(hsh);
+    log(`events: ${pages} pages in ${((Date.now() - t0) / 1000).toFixed(0)}s; ${need.size} transactions need their sender`);
+    const snd = need.size ? await sendersOf([...need]) : new Map();
 
     for (const job of chainJobs) {
       const { entry, old, txDay } = job;
-      const dayTx = new Array(dayList.length).fill(0);
-      const daySet = dayList.map(() => new Set());
-      for (const [hsh, di] of txDay) { dayTx[di]++; const s = snd.get(hsh); if (s) daySet[di].add(s); }
+      const days = cache.games[entry.slug] = cache.games[entry.slug] || {};
+      const tx = new Array(dayList.length).fill(0), ws = dayList.map(() => new Set());
+      for (const [hsh, di] of txDay) { tx[di]++; const s = snd.get(hsh); if (s) ws[di].add(wid(s)); }
+      dayList.forEach((d, i) => { days[iso(d)] = { tx: tx[i], w: d >= walletsFrom ? [...ws[i]].sort() : null }; });
 
+      const have = Object.keys(days).sort();
+      const firstHave = have.length ? tsOf(have[0]) : Infinity;
       const sumRange = (start, end) => {
-        let tx = 0; const w = new Set();
-        dayList.forEach((d, i) => { if (d >= start && d < end) { tx += dayTx[i]; for (const s of daySet[i]) w.add(s); } });
-        return { tx, wallets: w.size };
+        if (start < firstHave) return null;                         // not in the cache any more
+        let t = 0, all = true; const w = new Set();
+        for (let d = start; d < Math.min(end, today + DAY); d += DAY) {
+          const x = days[iso(d)];
+          if (!x) return null;
+          t += x.tx;
+          if (x.w) x.w.forEach(v => w.add(v)); else all = false;
+        }
+        return { tx: t, wallets: all ? w.size : null };
       };
       const build = (list, oldList, cap) => {
         const rows = list.map(p => {
-          if (p.start < windowStart) return oldList?.find(x => x.start === iso(p.start)) || { start: iso(p.start), end: iso(p.end), tx: null, wallets: null, final: false };
+          const prevRow = oldList?.find(x => x.start === iso(p.start));
           const v = sumRange(p.start, p.end);
-          return { start: iso(p.start), end: iso(p.end), tx: v.tx, wallets: v.wallets, final: p.end <= h.ts };
+          if (!FULL && prevRow?.final && !(prevRow.wallets === null && v && v.wallets !== null)) return prevRow;
+          if (!v) return prevRow || { start: iso(p.start), end: iso(p.end), tx: null, wallets: null, final: false };
+          return { start: iso(p.start), end: iso(p.end), tx: v.tx, wallets: v.wallets ?? (prevRow?.wallets ?? null), final: p.end <= h.ts };
         });
-        // keep older closed periods so history keeps growing
-        const older = (oldList || []).filter(x => x.final && x.start < rows[0].start);
+        const older = (oldList || []).filter(x => x.final && x.start < rows[0].start);  // history keeps growing
         return [...older, ...rows].slice(-cap);
       };
       entry.weekly = build(P.weeks, old?.weekly, 104);
       entry.monthly = build(P.months, old?.monthly, 36);
-
-      const fresh = dayList.map((d, i) => ({ day: iso(d), tx: dayTx[i], wallets: daySet[i].size }));
-      const oldDaily = (old?.daily || []).filter(x => x.day < iso(windowStart));
-      entry.daily = [...oldDaily, ...fresh].slice(-DAYS_KEEP);
+      // keep the cache short: enough for the open month, the open week and the daily chart
+      const keepFrom = iso(today - (DAYS_KEEP - 1) * DAY);
+      for (const k of Object.keys(days)) if (k < keepFrom) delete days[k];
+      entry.daily = Object.keys(days).sort().map(k => ({ day: k, tx: days[k].tx, wallets: days[k].w ? days[k].w.length : null }));
       entry.updated_through = new Date(h.ts * 1000).toISOString();
       delete job.txDay;
-      log(`  ${entry.slug}: ${txDay.size} tx in window, last week ${entry.weekly.at(-2)?.tx ?? "-"} tx / ${entry.weekly.at(-2)?.wallets ?? "-"} wallets`);
+      const lw = entry.weekly.filter(p => p.final).at(-1);
+      log(`  ${entry.slug}: ${txDay.size} tx read; last full week ${lw ? `${lw.tx} tx / ${lw.wallets ?? "-"} wallets` : "-"}`);
     }
+    for (const k of Object.keys(cache.games)) if (!chainJobs.some(j => j.entry.slug === k) && !(ONLY && !ONLY.has(k))) delete cache.games[k];
+    cache.updated = new Date().toISOString();
+    await mkdir(path.dirname(CACHE), { recursive: true });
+    await writeFile(CACHE, JSON.stringify(cache) + "\n");
   }
 
   /* ---- Realms shard games (Herald) ---- */

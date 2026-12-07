@@ -1,0 +1,59 @@
+name: Analytics onchain update
+
+# Reads every game on starknet-gaming.com straight from its Starknet smart
+# contracts and commits analytics/data/onchain.json, which /analytics shows.
+#   Mondays 04:17 UTC     closes the week that just ended (Mon-Mon)
+#   1st of month 04:47 UTC closes the month that just ended
+# Closed weeks and months are kept as they are; the open week and month are
+# recounted on every run. Also runnable by hand from the Actions tab.
+# Optional secret STARKNET_RPC_URL: your own mainnet RPC (Alchemy, Infura,
+# Blast...), comma separated for fallbacks. Without it a public RPC is used.
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+    - cron: "47 4 1 * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Recount every week and month from scratch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analytics-onchain-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read the games from the chain
+        env:
+          STARKNET_RPC_URL: ${{ secrets.STARKNET_RPC_URL }}
+        run: node analytics/pipeline/onchain.mjs ${{ inputs.full && '--full' || '' }}
+
+      - name: Commit the new numbers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analytics/data/onchain.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git commit -m "Analytics: onchain update $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 10
+          done
+          exit 1

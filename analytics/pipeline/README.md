@@ -1,104 +1,108 @@
-# Starknet Gaming — Analytics
+# Starknet Gaming: Analytics pipeline
 
-The analytics wing of [starknet-gaming.com](https://starknet-gaming.com/), built to sit at
-`/analytics`. It reuses the parent site's tokens — `#11100d` background, `#9d4dff` purple,
-dark-only — so it reads as part of the same site, not a separate product.
+`/analytics` on [starknet-gaming.com](https://starknet-gaming.com/analytics/) shows weekly and
+monthly activity for every game in the site's registry. The numbers are read **straight from the
+games' smart contracts** and refresh by themselves. Nobody runs a script and nothing is typed in by hand.
 
-The homepage is deliberately simple: **Players this week**, **Games tracked**, **Trending
-genre**, one chart, one leaderboard. No token amounts up front. Click into any game, or the
-Analytics tab, for volume, transactions, and full history — that depth is still there, just
-one click deeper instead of on the first screen.
+## How it works
 
-## Files
-
-| File | What it is |
-|---|---|
-| `index.html` | The whole dashboard. Self-contained, no build step, no dependencies. Drop at `/analytics/index.html`. |
-| `schema.sql` | Base Supabase/Postgres schema. Run once, first. |
-| `migration-002-multicontract.sql` | Adds support for games with several contracts (most real games have more than one). Run once, right after `schema.sql`. |
-| `registry-seed-final.sql` | The 10 real games from starknet-gaming.com's own registry, with their actual mainnet contracts. Run once, after the migration. |
-| `pull-lib.mjs` | Shared logic — Starkscan client, Supabase client, and `pullPeriod()`, the routine that turns one Monday-to-Sunday period into upserted rows. Both scripts below call this; neither talks to Starkscan/Supabase directly. |
-| `weekly-pull.mjs` | Thin CLI: pulls real onchain numbers from Starkscan (falls back to Voyager) for one period. Runs **weekly** — see below. |
-| `backfill.mjs` | One-off, run-it-yourself script. Walks a set of games back to their real first on-chain activity and fills in every period since, using the same `pullPeriod()` as the scheduled job. See the comment block at the top of the file for how it finds "launch" without guessing, and which games are excluded by default. |
-| `.github/workflows/pull.yml` | Runs `weekly-pull.mjs` automatically once a week via GitHub Actions, right after each period closes. Free, no server needed. |
-| `sg-track.js` | The embeddable snippet builders can add to their game's website, plus the receiving endpoint (commented at the bottom). Optional — only needed for the Retention page. |
-| `discover.mjs` | The script that found the registry in the first place. Re-run it later to find newly-launched games. |
-| `manual-tracking-notes.md` | The games on starknet-gaming.com that need manual follow-up (no public contract data found yet), grouped by how much effort each needs. |
-
-## Going live — in order
-
-1. **Database.** In the Supabase SQL editor, run in this exact order:
-   `schema.sql` → `migration-002-multicontract.sql` → `registry-seed-final.sql`.
-2. **Connect the frontend.** Already done if you're using the version from this zip — the
-   `CONFIG` block near the top of `index.html`'s `<script>` has the Supabase URL and anon key
-   filled in. (The anon key is safe here: RLS grants public `select` on four display tables
-   only. Raw session events are never readable from the browser.)
-3. **Get the pull job running weekly.**
-   - Push this whole folder to a GitHub repo.
-   - Repo → **Settings → Secrets and variables → Actions**, add: `SUPABASE_URL`,
-     `SUPABASE_SERVICE_KEY` (the *service_role* key — different from the anon key, and never
-     put this one in `index.html`), `STARKSCAN_API_KEY`. `VOYAGER_API_KEY` is optional.
-   - Repo → **Actions** tab → run "Weekly onchain data pull" once by hand to confirm it works.
-     After that it runs itself every Monday at 03:10 UTC.
-4. **Backfill history**, once — run `node backfill.mjs` locally (see the comment block at the
-   top of that file). It's a manual, one-off job, not wired into the Action.
-5. **Host the tracking snippet**, only if/when you want the Retention page populated — serve
-   `sg-track.js` from `starknet-gaming.com/sg-track.js` and deploy the endpoint block
-   commented at the bottom of that file to `/api/track`.
-
-## How the pull works
-
-`weekly-pull.mjs` runs once a week, right after a period closes, and finalizes that period —
-`node weekly-pull.mjs` with no argument pulls the current period to-date; the scheduled Action
-always passes the just-closed Monday explicitly so what lands is a finished period, not a
-partial one. A specific period can still be pulled or refreshed by hand:
-`node weekly-pull.mjs 2026-09-07`. `backfill.mjs` uses the same underlying routine
-(`pullPeriod()` in `pull-lib.mjs`) in a loop over history instead of once for "now" — see that
-file's own header for how it finds each game's real launch date and which games it skips by
-default.
-
-The dashboard's own copy never says "week" or "daily" anywhere — periods are just "updates" to
-anyone reading the site. The Monday-to-Sunday boundary is an internal implementation detail
-(and is disclosed honestly on the About page), not something the UI narrates.
-
-## Adding a game
-
-One row, no code:
-
-```sql
-insert into games (name, slug, category, url, category_confirmed) values
-  ('Loot Survivor', 'loot-survivor', 'Roguelike / Dungeon', 'https://www.deathmountain.gg/', true);
-
-insert into game_contracts (game_slug, address, label, counts_toward_activity) values
-  ('loot-survivor', '0x0181…4dc4', 'Combat contract', true);
+```text
+index.html (GAMES)  ─┐
+game-sources.json   ─┼─>  onchain.mjs  ─>  analytics/data/onchain.json  ─>  analytics/index.html
+OLI labels          ─┤      (GitHub Action, Mondays + 1st of month)
+Starknet RPC        ─┤
+Herald (Realms)     ─┘
 ```
 
-The registry page, detail page, charts, leaderboard, and category share all pick it up on the
-next load. New genres go in the `CATS` map near the top of `index.html`'s script — a name and
-a colour, one line.
+1. **Games.** `onchain.mjs` reads the `GAMES` array from the main `index.html`, so a game added
+   to the site is picked up on the next run.
+2. **Contracts.** `game-sources.json` maps each game to its contracts:
+   - `growthepie`: the project's key in the [Open Labels Initiative](https://www.openlabelsinitiative.org/).
+     Its labelled *gaming* contracts that were active in the last 180 days are read. When a game
+     ships a new contract version and labels it, the pipeline follows without a code change.
+   - `contracts`: extra addresses to read (for games that are not labelled yet).
+   - `include` / `exclude`: regexes on contract labels.
+   - `herald_mode`: the game lives on the Realms shard and is read from Herald.
+   - `note`: shown on the dashboard when a game has no public contracts.
+3. **Chain.** Over Starknet JSON-RPC, one pass of `starknet_getEvents` covers every contract of
+   every game. That collects every transaction that touched a game. `starknet_getTransactionByHash`
+   (batched) gives each transaction's sender account.
+4. **Counting.**
+   - A transaction counts once per game, however many events it fires.
+   - A wallet is the account that sent the transaction.
+   - Days are UTC, weeks run Monday to Monday, months are calendar months.
+5. **Realms: Frontier** runs on its own shard. Its seasons, players, realms and daily transactions
+   come from [Herald](https://docs.realms.party/data/get-the-data/) (`/games`, `/games/:id/stats`),
+   and the dashboard also refreshes them live in the browser.
+6. **Output.** `analytics/data/onchain.json` holds, per game:
+   - `weekly` and `monthly`: transactions and wallets per period, with a `final` flag.
+   - `daily`: the last 62 days.
+   - `contracts`: the contracts read, with their event counts.
+   - `compare`: growthepie's 30-day numbers for the same project, as a cross-check.
 
-## The rules this build enforces
+## Schedule
 
-Structural, not stylistic — wired into the code so they hold even as the dashboard grows.
+`.github/workflows/analytics-onchain.yml` runs:
 
-- **Nothing is invented.** Every metric shows `No data yet` when the value is `null`. A failed
-  pull writes `NULL`, never `0` and never last week's number carried forward.
-- **Players and volume are never blended.** Two separate leaderboards, ranked independently —
-  a single composite score would hide which one actually moved.
-- **Reach and onchain are never merged.** A game's page visits and its onchain wallet count sit
-  side by side, labelled, never summed into one figure.
-- **Conversion needs consent.** `sg-track.js`'s `linkWallet()` drops client-side without
-  `consent: true`, and the server returns 403 without it. Addresses are hashed with a server
-  pepper before storage — the raw address is never written.
-- **No sample data, ever.** There's no preview/demo mode. If a number isn't real, the dashboard
-  says so instead of showing something plausible-looking.
-- **Provenance is always on screen.** The header pill shows the data source and last-updated
-  time on every page, and turns amber if the last pull is more than 9 days old.
+- **every Monday at 04:17 UTC**, which closes the week that just ended;
+- **on the 1st of each month at 04:47 UTC**, which closes the month.
 
-## Known limits (also stated on the About page)
+Closed periods are frozen and kept, so history keeps growing (up to 104 weeks and 36 months). The
+open week and month are recounted on every run. The job commits `onchain.json` to `main`, and Vercel
+redeploys the site.
 
-A unique wallet isn't a unique person — session keys and multi-wallet play inflate counts.
-Volume depends on contract structure, so a game that batches calls looks smaller than one that
-doesn't. Games with several contracts only count the ones registered here. Week boundaries are
-UTC Monday.
+**Run it by hand:** open GitHub → Actions → *Analytics onchain update* → *Run workflow*. Tick
+*Recount every week and month from scratch* only after changing a game's contracts.
 
+## RPC
+
+By default the job uses the public `https://starknet-rpc.publicnode.com` endpoint. For more
+headroom, add a repository secret `STARKNET_RPC_URL` with your own mainnet RPC URL. Alchemy,
+Infura, Blast or Chainstack all work, and you can give several URLs separated by commas as
+fallbacks. The endpoint must accept JSON-RPC batch requests.
+
+## Run locally
+
+```bash
+node analytics/pipeline/onchain.mjs                       # normal update
+node analytics/pipeline/onchain.mjs --weeks 12 --months 6 # history depth (defaults)
+node analytics/pipeline/onchain.mjs --only loot-survivor  # one game
+node analytics/pipeline/onchain.mjs --full                # recount everything
+```
+
+Node 20 or newer, no dependencies. Behind an HTTP proxy, run it with `NODE_USE_ENV_PROXY=1`
+(Node ≥ 22.21).
+
+## Adding a game's contracts
+
+Add the addresses to the game's entry in `game-sources.json`:
+
+```json
+"stakewars": {
+  "contracts": [
+    { "address": "0x0123…", "label": "StakeWars Game" }
+  ]
+}
+```
+
+The dashboard shows the game from the next run on. If the project is labelled in OLI, set
+`"growthepie": "<owner_project>"` instead and its contracts are found automatically.
+
+## Read with care
+
+- Wallet totals on the overview add up each game's unique wallets. A player active in two games
+  counts twice there.
+- A wallet is not a person. Games that sponsor transactions through a relayer can show fewer
+  wallets than players, and session keys or multi-wallet play can show more.
+- Only contracts listed for a game are counted.
+
+## Legacy files
+
+These are the previous Starkscan → Supabase pipeline. The new dashboard does not read them, and they
+are kept for reference only:
+
+- `schema.sql`, `migration-002-multicontract.sql` and `registry-seed-final.sql`;
+- `pull-lib.mjs`, `weekly-pull.mjs`, `backfill.mjs` and `discover.mjs`;
+- `sg-track.js` and `manual-tracking-notes.md`.
+
+Its workflows (`analytics-daily-pull.yml` and `analytics-backfill.yml`) now only run when started by hand.

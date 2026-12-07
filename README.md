@@ -16,25 +16,30 @@ The project is fully static (no build step) and can also be hosted on GitHub Pag
 
 ## Brand
 
-The site follows the [@StarknetGaming](https://x.com/StarknetGaming) X profile:
+Steel and charcoal, in the same visual language as Starknet's own "Post-Quantum, AI-Ready" identity:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| Background | `#06050d` → deep purple / navy glows | Page, cards |
-| Coral | `#fd5f56` / `#ff7a5c` | Logo ring, accents, accent line |
-| Pink | `#f36d97` | Gradient partner of coral |
-| Amber | `#ffab53` → `#ffc58f` | Highlights ("post-quantum"), active states |
-| Navy | `#010939` | Logo field |
-| Display font | Poppins 600–800 | Headings, buttons, tagline |
+| Background | `#0a0a0b` / `#111113` | Page, cards (charcoal) |
+| Ink | `#f2f2f3`, steel `#8e9098` | Text; second half of two-tone headings |
+| Primary button | white `#ffffff` → `#dcdce1`, dark text | Calls to action |
+| Galaxy | `#1a0b2e` → `#80297a` → `#ee7e42` → `#ffecce` | Halftone nebula (hero, banner, social card) |
+| Warm accent | `#ffe6c4` → `#f39a5c` | "post-quantum" highlight only |
+| Display font | Inter Tight 600–800 | Headings, buttons |
 | Body font | Inter 400–600 | Paragraphs |
 | Label font | JetBrains Mono | Section indexes, chips, meta labels |
 
-Brand assets live in `assets/brand/`: circular logo (`logo-192.png`, `logo-512.png`), favicons, Apple touch icon and the 1200×630 social card (`social-card.jpg`).
+Brand assets live in `assets/brand/`:
+
+- the circular logo in charcoal, white and steel (`logo-192.png`, `logo-512.png`);
+- favicons and the Apple touch icon;
+- the 1200×630 social card (`social-card.jpg`);
+- the X profile set: `x-avatar.png` (400×400) and `x-banner.jpg` (1500×500).
 
 ## Features
 
-- Full-screen hero in the style of the X banner: metallic "Starknet Gaming" title, coral accent line, decrypting "post-quantum" tagline, and the headphone planet mascot inside animated orbit rings.
-- Animated halftone dot wave and twinkling stars on a canvas that reacts to the cursor (paused off-screen and in background tabs).
+- Bunker intro on the first visit of a session: the visitor scans a fingerprint, the vault wheel spins, the bolts retract and the terminal jokes through the "post-quantum" checks before the door opens onto the site (keyboard accessible, short version with reduced motion).
+- Full-screen hero with a steel "Starknet Gaming" title, a decrypting "post-quantum" tagline and an animated halftone galaxy that shimmers and reacts to the cursor (paused off-screen and in background tabs).
 - Two-row marquee with every listed game plus "Play · Build · Compete" words. Clicking a game jumps to it in the registry.
 - Count-up stats computed from the game list (games, live games, genres).
 - Featured carousel with auto-advance progress bars, arrows, swipe and keyboard support.
