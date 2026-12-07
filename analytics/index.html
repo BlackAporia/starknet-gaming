@@ -417,15 +417,15 @@ function lastFull(kind) {
 const val = (g, kind, start, m) => { const p = pAt(g, kind, start); return p ? p[m] : null; };
 const walletsOf = (g, kind, start) => { const v = val(g, kind, start, "wallets"); return v ?? null; };
 function totals(kind, start) {
-  let tx = 0, wallets = 0, active = 0, any = false;
+  let tx = 0, wallets = 0, active = 0, any = false, anyW = false;
   for (const g of tracked()) {
     const p = pAt(g, kind, start); if (!p) continue;
     any = true;
     tx += p.tx || 0;
-    wallets += p.wallets || 0;
+    if (p.wallets !== null && p.wallets !== undefined) { wallets += p.wallets; anyW = true; }
     if ((p.tx || 0) > 0) active++;
   }
-  return any ? { tx, wallets, active } : null;
+  return any ? { tx, wallets: anyW ? wallets : null, active } : null;
 }
 const colorOf = (() => { const m = new Map(); return slug => { if (!m.has(slug)) m.set(slug, PALETTE[m.size % PALETTE.length]); return m.get(slug); }; })();
 const kindWord = () => state.period === "monthly" ? "month" : "week";
