@@ -78,19 +78,21 @@ const say = o => [["LPUSH", "w:ch", JSON.stringify(Object.assign({ i: newId(6), 
 const story = o => [["LPUSH", "w:ev", JSON.stringify(Object.assign({ at: Date.now() }, o))], ["LTRIM", "w:ev", 0, 89]];
 
 /* ---------------------------------------------------------------- the chain. ask() -> {r} an answer, {e} the chain says no, {} nobody answered */
+const why = d => { const m = JSON.stringify(d || "").match(/[a-z]+[a-z0-9]*[\/-][a-z0-9-]+[a-z]/g); return m ? [...new Set(m)].slice(-3).join(" ").slice(0, 120) : ""; };          // the contract's own word for it, such as session/expired
 async function ask(method, params) {
   let no = {};
   for (const url of RPCS) try {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 7000), r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: ctl.signal }).finally(() => clearTimeout(t)), j = await r.json();
-    if (j.result !== undefined) return { r: j.result }; if (j.error && [20, 21, 29, 40].includes(j.error.code)) { no = { e: j.error.code }; if (j.error.code !== 29) return no; }
+    if (j.result !== undefined) return { r: j.result }; if (j.error && [20, 21, 29, 40].includes(j.error.code)) { no = { e: j.error.code, m: why(j.error.data) }; if (j.error.code !== 29) return no; }
   } catch {}
   return no;
 }
 const view = (c, sel, data) => ask("starknet_call", { request: { contract_address: c, entry_point_selector: sel, calldata: data || [] }, block_id: "latest" });
-async function either(c, a, b, data) { const x = await view(c, a, data); if (x.r) return { ...x, fresh: 1 }; return x.e === 20 ? x : view(c, b, data); }
-async function signedBy(a, pass, sig) {
+async function either(c, a, b, data) { const x = await view(c, a, data); if (x.r) return { ...x, fresh: 1 }; if (x.e === 20) return x; const y = await view(c, b, data); return y.e === 21 ? x : y; }
+async function signedBy(a, pass, sig, rev) {
   const list = Array.isArray(sig) ? sig : sig && sig.r != null ? [sig.r, sig.s] : []; if (!list.length || list.length > 800) return "sig"; const s = list.map(big); if (s.some(x => x === null)) return "sig";
-  const x = await either(a, SEL.sig, SEL.sigOld, [digest(a, pass), "0x" + s.length.toString(16), ...s.map(v => "0x" + v.toString(16))]); if (x.r) { const v = big((x.r || [])[0] || "0"); return v === 0x56414c4944n || v === 1n ? "" : "sig"; }
+  const x = await either(a, SEL.sig, SEL.sigOld, [digest(a, pass, rev), "0x" + s.length.toString(16), ...s.map(v => "0x" + v.toString(16))]); if (x.r) { const v = big((x.r || [])[0] || "0"); return v === 0x56414c4944n || v === 1n ? "" : "sig"; }
+  if (x.e && x.e !== 20) console.warn("tree: a wallet refused its own signature, form", rev, "felts", s.length, "error", x.e, x.m || "");
   return x.e === 20 ? "sleeping" : x.e ? "sig" : "chain";                          // sleeping: a wallet that has never sent anything has no contract yet
 }
 // what a finished transaction moved from one person: {"contract|to|number": 1} for NFTs and {"contract|to": amount} for coins; null while it is not there, false when it failed
@@ -156,10 +158,10 @@ module.exports = async function tree(req, res) {
     const b = typeof req.body === "string" ? (parse(req.body) || {}) : (req.body || {}), act = b.action, live = TREE.on && now >= Date.parse(TREE.start) && now < Date.parse(TREE.end); if (await limited(req)) return send(res, 429, { error: "slow_down" });
     if (act === "admin") return admin(req, res, b, now); if (act === "out") { res.setHeader("Set-Cookie", cookie(req, "", 0)); return send(res, 200, {}); }
 
-    if (act === "hello") { const a = hex(b.a); if (!a) return send(res, 400, { error: "addr" }); const pass = passFor(a, now); return send(res, 200, { pass, typed: typed(pass) }); }
+    if (act === "hello") { const a = hex(b.a); if (!a) return send(res, 400, { error: "addr" }); const pass = passFor(a, now); return send(res, 200, { pass, typed: typed(pass, b.rev === 1 ? 1 : 0) }); }
     if (act === "in") {
       const a = hex(b.a); if (!a || !passOk(a, b.pass, now)) return send(res, 400, { error: "late" }); const lk = "w:li:" + ipOf(req), [n] = await redis([["INCR", lk], ["EXPIRE", lk, 3600]]); if (n > 40) return send(res, 429, { error: "slow_down" });
-      const no = await signedBy(a, b.pass, b.sig); if (no) return send(res, no === "chain" ? 502 : 401, { error: no }); const u = await load(a); if (u.ban) return send(res, 401, { error: "ban" }); res.setHeader("Set-Cookie", cookie(req, session(a, now), 30 * DAY)); return send(res, 200, { me: show(u), cc: from(req) || undefined });
+      const no = await signedBy(a, b.pass, b.sig, b.rev === 1 ? 1 : 0); if (no) return send(res, no === "chain" ? 502 : 401, { error: no }); const u = await load(a); if (u.ban) return send(res, 401, { error: "ban" }); res.setHeader("Set-Cookie", cookie(req, session(a, now), 30 * DAY)); return send(res, 200, { me: show(u), cc: from(req) || undefined });
     }
     const a = who(req, now), u = a ? await load(a) : null; if (!u || u.ban) return send(res, 401, { error: u ? "ban" : "who" }); const key = "w:u:" + a, day = dayOf(now);
 

@@ -173,6 +173,8 @@ Earlier words stay open, so whoever comes later can catch up. Whoever has all se
 
 **The two files in `tree/vendor/`** are built from npm packages with `esbuild --bundle --minify --format=iife`: `wallets.js` from `createStore` of `@starknet-io/get-starknet-discovery` 5 and `wallets` of `@starknet-io/get-starknet-wallets` 5, put into `window.StarknetWallets = { createStore, known }`; `cartridge.js` from the default export of `@cartridge/controller` 0.14.2, put into `window.CartridgeController`.
 
+**The hello that a wallet signs** (`api/_sig.js`) has two forms. All wallets sign SNIP-12 revision 0. Cartridge signs revision 1 (`rev: 1` in `tree/wallet.js`): after a login it uses the key of its session, and its contract accepts such a signature only in revision 1. Do not bring Cartridge back to the old form, it answers "The signature did not fit" every time.
+
 Look at the page without a server or a wallet: add `?demo=1` to the address. Links that help: `?c=ProjectName` fills in a project, `?b=12` opens ball No. 12, `?y=12` shows the year of its owner, `?card=…` opens a card.
 
 ## What is not real yet

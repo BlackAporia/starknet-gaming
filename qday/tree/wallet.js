@@ -1,5 +1,6 @@
 /* The winter tree: every Starknet wallet behind one door.
  * Installed wallets are found by the official discovery of the ecosystem (vendor/wallets.js): anything that calls itself a Starknet wallet appears by itself.
+ * `rev` is the form of the hello to sign: Cartridge signs with the key of its session, and its contract takes that only in the newer form (see api/_sig.js).
  * Cartridge needs no installation and works on phones; its code (vendor/cartridge.js) is loaded only when somebody picks it.
  */
 (function (root) {
@@ -38,12 +39,12 @@
     if (id === "cartridge") {
       const w = list().find(x => x.id === id).w; if (!w) {
         await need("cartridge.js"); control = control || new root.CartridgeController({ defaultChainId: "0x534e5f4d41494e" }); for (let i = 0; i < 60 && !control.isReady(); i++) await new Promise(r => setTimeout(r, 100)); const a = await watched(() => control.connect()); if (!a || !a.address) throw no("stop");
-        return { id, name: "Cartridge", address: String(a.address), sign: async t => hexed(await watched(() => a.signMessage(t))), send: async calls => { const r = await watched(() => a.execute(calls.map(c => ({ contractAddress: c.contract_address, entrypoint: c.entry_point, calldata: c.calldata })))); return r && (r.transaction_hash || r.transactionHash); }, bye: () => control.disconnect() };
+        return { id, rev: 1, name: "Cartridge", address: String(a.address), sign: async t => hexed(await watched(() => a.signMessage(t))), send: async calls => { const r = await watched(() => a.execute(calls.map(c => ({ contractAddress: c.contract_address, entrypoint: c.entry_point, calldata: c.calldata })))); return r && (r.transaction_hash || r.transactionHash); }, bye: () => control.disconnect() };
       }
     }
     const row = list().find(x => x.id === id), w = row && row.w; if (!w) throw no("gone"); const f = w.features["starknet:walletApi"], ask = f.request.bind(f), acc = await ask({ type: "wallet_requestAccounts" }), a = Array.isArray(acc) ? acc[0] : acc && acc.address; if (!a) throw no("stop");
     const chain = async () => { let c = ""; try { c = String(await ask({ type: "wallet_requestChainId" }) || ""); } catch {} if (c && !MAIN.test(c)) { try { await ask({ type: "wallet_switchStarknetChain", params: { chainId: "0x534e5f4d41494e" } }); } catch { throw no("chain"); } } };
-    return { id, name: row.name, address: String(a), sign: async t => { await chain(); return hexed(await ask({ type: "wallet_signTypedData", params: t })); }, send: async calls => { await chain(); const now = await ask({ type: "wallet_requestAccounts", params: { silent_mode: true } }).catch(() => null); if (now && now[0] && BigInt(now[0]) !== BigInt(a)) throw no("other"); const r = await ask({ type: "wallet_addInvokeTransaction", params: { calls } }); return r && (r.transaction_hash || r.transactionHash); }, bye() {} };
+    return { id, rev: id === "cartridge" ? 1 : 0, name: row.name, address: String(a), sign: async t => { await chain(); return hexed(await ask({ type: "wallet_signTypedData", params: t })); }, send: async calls => { await chain(); const now = await ask({ type: "wallet_requestAccounts", params: { silent_mode: true } }).catch(() => null); if (now && now[0] && BigInt(now[0]) !== BigInt(a)) throw no("other"); const r = await ask({ type: "wallet_addInvokeTransaction", params: { calls } }); return r && (r.transaction_hash || r.transactionHash); }, bye() {} };
   }
   root.TreeWallet = { open, list, connect, phone };
 })(window);
