@@ -1,11 +1,11 @@
 {
  "version": 1,
- "generated_at": "2026-12-29T21:56:28.280Z",
+ "generated_at": "2026-12-30T11:00:39.061Z",
  "method": "Starknet JSON-RPC: starknet_getEvents on each game contract; unique transactions and unique sender accounts per UTC day, week (Mon-Mon) and calendar month. Realms shard games: Herald.",
  "rpc": [
   "starknet-rpc.publicnode.com"
  ],
- "head_block": 20283288,
+ "head_block": 20311225,
  "schedule": "Every day 03:23 and 15:23 UTC",
  "periods": {
   "weeks": [
@@ -78,11 +78,11 @@
    "compare": {
     "growthepie": {
      "owner": "gaffer",
-     "updated": "2026-12-29 05:30:33",
+     "updated": "2026-12-30 06:23:16",
      "tx_30d": 0,
-     "prev_tx_30d": 5,
-     "wallets_30d": 1,
-     "prev_wallets_30d": 5
+     "prev_tx_30d": 0,
+     "wallets_30d": 0,
+     "prev_wallets_30d": 0
     }
    },
    "weekly": [
@@ -230,11 +230,6 @@
     }
    ],
    "daily": [
-    {
-     "day": "2026-10-29",
-     "tx": 0,
-     "wallets": null
-    },
     {
      "day": "2026-10-30",
      "tx": 5,
@@ -539,9 +534,14 @@
      "day": "2026-12-29",
      "tx": 0,
      "wallets": 0
+    },
+    {
+     "day": "2026-12-30",
+     "tx": 0,
+     "wallets": 0
     }
    ],
-   "updated_through": "2026-12-29T21:52:31.000Z"
+   "updated_through": "2026-12-30T10:54:55.000Z"
   },
   {
    "slug": "realms-frontier",
@@ -764,7 +764,7 @@
    "shard": {
     "source": "herald",
     "url": "https://herald.realms.party",
-    "confirmed_block": 2379356,
+    "confirmed_block": 2426351,
     "players": 1204,
     "realms": 1204,
     "games": [
@@ -787,7 +787,7 @@
      }
     ]
    },
-   "updated_through": "2026-12-29T21:56:28.155Z"
+   "updated_through": "2026-12-30T11:00:39.027Z"
   },
   {
    "slug": "realms-blitz",
@@ -880,11 +880,11 @@
    "compare": {
     "growthepie": {
      "owner": "realms-eternum",
-     "updated": "2026-12-29 05:30:33",
-     "tx_30d": 2695,
-     "prev_tx_30d": 1715,
-     "wallets_30d": 687,
-     "prev_wallets_30d": 687
+     "updated": "2026-12-30 06:23:16",
+     "tx_30d": 2697,
+     "prev_tx_30d": 1703,
+     "wallets_30d": 692,
+     "prev_wallets_30d": 683
     }
    },
    "herald_mode": "blitz",
@@ -1033,11 +1033,6 @@
     }
    ],
    "daily": [
-    {
-     "day": "2026-10-29",
-     "tx": 0,
-     "wallets": 0
-    },
     {
      "day": "2026-10-30",
      "tx": 0,
@@ -1342,9 +1337,14 @@
      "day": "2026-12-29",
      "tx": 0,
      "wallets": 0
+    },
+    {
+     "day": "2026-12-30",
+     "tx": 0,
+     "wallets": 0
     }
    ],
-   "updated_through": "2026-12-29T21:52:31.000Z"
+   "updated_through": "2026-12-30T10:54:55.000Z"
   },
   {
    "slug": "stakewars",
@@ -1386,7 +1386,7 @@
      "address": "0x3cafe867e9f5dc7ccf73471b98c1d6d6d54804744cef9626accd217b6ad1dd2",
      "label": "Game Core v2",
      "source": "OLI label (growthepie)",
-     "events": 6182
+     "events": 8381
     },
     {
      "address": "0x26aa88895cfd078bc16e9f089703c70ea492c778a48b55b7f58ad6f6eb134d6",
@@ -1428,7 +1428,7 @@
      "address": "0x452810188c4cb3aebd63711a3b445755bc0d6c4f27b923fdd99b1a118858136",
      "label": "Dungeon Ticket",
      "source": "OLI label (growthepie)",
-     "events": 350
+     "events": 420
     },
     {
      "address": "0x11afdfce6a8c4514c542f57f9ec91a9076784e229df55e1a3d6ec4f9c40183b",
@@ -1452,7 +1452,7 @@
      "address": "0x12ac35cf5112dd1bacd2f1e7342eb5951566262ab52c3c7dddd2b9a77840741",
      "label": "Greed Run v2 Dungeon",
      "source": "OLI label (growthepie)",
-     "events": 6
+     "events": 15
     },
     {
      "address": "0x6179f1c747672c08861da1df3b167eb337cba403778345db2aa9840cc3deb86",
@@ -1464,7 +1464,7 @@
      "address": "0x75ca042091b8e1418d0510b8d6519a89222ef5f7bbceb0ff760bb3c62c98174",
      "label": "Beast Mode",
      "source": "OLI label (growthepie)",
-     "events": 81
+     "events": 98
     },
     {
      "address": "0xbcda5aa421e6ea01a9917839551db741eb260713cd35c6a8e6f1a1293fd0a5",
@@ -1549,11 +1549,11 @@
    "compare": {
     "growthepie": {
      "owner": "lootsurvivor-provable-games",
-     "updated": "2026-12-29 05:30:33",
-     "tx_30d": 207229,
-     "prev_tx_30d": 314954,
-     "wallets_30d": 551,
-     "prev_wallets_30d": 676
+     "updated": "2026-12-30 06:23:16",
+     "tx_30d": 204786,
+     "prev_tx_30d": 321995,
+     "wallets_30d": 545,
+     "prev_wallets_30d": 678
     }
    },
    "weekly": [
@@ -1665,7 +1665,7 @@
     {
      "start": "2026-12-28",
      "end": "2027-01-04",
-     "tx": 10055,
+     "tx": 12144,
      "wallets": 46,
      "final": false
     }
@@ -1695,17 +1695,12 @@
     {
      "start": "2026-12-01",
      "end": "2027-01-01",
-     "tx": 184627,
+     "tx": 186716,
      "wallets": 347,
      "final": false
     }
    ],
    "daily": [
-    {
-     "day": "2026-10-29",
-     "tx": 885,
-     "wallets": null
-    },
     {
      "day": "2026-10-30",
      "tx": 1325,
@@ -2008,11 +2003,16 @@
     },
     {
      "day": "2026-12-29",
-     "tx": 5617,
-     "wallets": 35
+     "tx": 6041,
+     "wallets": 39
+    },
+    {
+     "day": "2026-12-30",
+     "tx": 1665,
+     "wallets": 8
     }
    ],
-   "updated_through": "2026-12-29T21:52:31.000Z"
+   "updated_through": "2026-12-30T10:54:55.000Z"
   },
   {
    "slug": "jokers-of-neon",
@@ -2038,7 +2038,7 @@
      "address": "0x39c8aff3ceda2fffddf0ac20a94c465de6c0020372d43d225cf83655ef99477",
      "label": "Profile World",
      "source": "OLI label (growthepie)",
-     "events": 200
+     "events": 261
     },
     {
      "address": "0x321dd8e65b5ea0f6a6e4904abe83a23bf114c000d2dd7dab53a484d6c29c06e",
@@ -2068,7 +2068,7 @@
      "address": "0x6b734db9fd1244f26622204a89dc6e212620f1413ec8cbc46f2c0bb53fc7deb",
      "label": "XP System",
      "source": "OLI label (growthepie)",
-     "events": 21
+     "events": 32
     },
     {
      "address": "0x4ddbbab7aa237c1b73c931b6f836ded6036f5e12d4898fccdcde81d494f7956",
@@ -2093,9 +2093,9 @@
    "compare": {
     "growthepie": {
      "owner": "jokersofneon",
-     "updated": "2026-12-29 05:30:33",
-     "tx_30d": 5136,
-     "prev_tx_30d": 6497,
+     "updated": "2026-12-30 06:23:16",
+     "tx_30d": 5235,
+     "prev_tx_30d": 6439,
      "wallets_30d": 13,
      "prev_wallets_30d": 15
     }
@@ -2209,7 +2209,7 @@
     {
      "start": "2026-12-28",
      "end": "2027-01-04",
-     "tx": 116,
+     "tx": 142,
      "wallets": 4,
      "final": false
     }
@@ -2239,17 +2239,12 @@
     {
      "start": "2026-12-01",
      "end": "2027-01-01",
-     "tx": 938,
+     "tx": 964,
      "wallets": 5,
      "final": false
     }
    ],
    "daily": [
-    {
-     "day": "2026-10-29",
-     "tx": 94,
-     "wallets": null
-    },
     {
      "day": "2026-10-30",
      "tx": 68,
@@ -2554,9 +2549,14 @@
      "day": "2026-12-29",
      "tx": 79,
      "wallets": 4
+    },
+    {
+     "day": "2026-12-30",
+     "tx": 26,
+     "wallets": 4
     }
    ],
-   "updated_through": "2026-12-29T21:52:31.000Z"
+   "updated_through": "2026-12-30T10:54:55.000Z"
   },
   {
    "slug": "corsair",
@@ -2583,7 +2583,7 @@
    "compare": {
     "growthepie": {
      "owner": "playcorsair",
-     "updated": "2026-12-29 05:30:33",
+     "updated": "2026-12-30 06:23:16",
      "tx_30d": 0,
      "prev_tx_30d": 33,
      "wallets_30d": 1,
@@ -2735,11 +2735,6 @@
     }
    ],
    "daily": [
-    {
-     "day": "2026-10-29",
-     "tx": 0,
-     "wallets": null
-    },
     {
      "day": "2026-10-30",
      "tx": 0,
@@ -3044,9 +3039,14 @@
      "day": "2026-12-29",
      "tx": 0,
      "wallets": 0
+    },
+    {
+     "day": "2026-12-30",
+     "tx": 0,
+     "wallets": 0
     }
    ],
-   "updated_through": "2026-12-29T21:52:31.000Z"
+   "updated_through": "2026-12-30T10:54:55.000Z"
   },
   {
    "slug": "starkorbs",
