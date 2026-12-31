@@ -55,10 +55,15 @@ async function history(u, h) {
   const [nn] = await nonces(u.a, ["latest"], h); if (nn === null || nn >= S.nonce) return nn; const [ch] = await h.redis([["LRANGE", "w:ch", 0, 199]]);
   return nn + Math.max(Number(u.gv) || 0, (ch || []).map(h.parse).filter(x => x && x.y === "card" && x.g && Number(x.p) === Number(u.i)).length);
 }
+// how many transactions the account itself saw in these blocks, whoever paid for them: it leaves an event in each. null: the chain does not answer, or there are too many to read
+async function saw(a, from, to, h) { const X = new Set(); let tok, k = 0; do { const x = await h.ask("starknet_getEvents", { filter: { from_block: { block_number: from }, to_block: to ? { block_number: to } : "latest", address: a, chunk_size: 1000, ...(tok ? { continuation_token: tok } : {}) } }); if (!x.r) return null; x.r.events.forEach(e => X.add(e.transaction_hash)); tok = x.r.continuation_token; } while (tok && ++k < 4); return tok ? null : X.size; }
 async function checked(a, d, n, h) {
   const T = Math.min(DAYS.days.length - 1, d.length), days = []; while (days.length < 6) { const i = crypto.randomInt(0, T); if (!days.includes(i)) days.push(i); } const lit = [...d].map((c, i) => c !== "0" && i < T ? i : -1).filter(i => i >= 0); if (lit.length) days[0] = lit[crypto.randomInt(0, lit.length)];
   const v = await nonces(a, [DAYS.days[0], "latest", ...days.flatMap(i => [DAYS.days[i], DAYS.days[i + 1]])], h); if (v.some(x => x === null)) return { ok: true, all: v[1] };             // the chain does not answer: believe
-  return { ok: Math.abs(v[1] - v[0] - n) <= 3 && days.every((i, j) => Math.min(35, v[3 + j * 2] - v[2 + j * 2]) === D36.indexOf(d[i])), all: v[1] };
+  // the total: what the wallet has sent by itself, and not more on top of it than the account has seen in the whole year
+  const own = v[1] - v[0], B = DAYS.days, no = { ok: false, all: v[1] }; if (n < [...d].reduce((q, c) => q + D36.indexOf(c), 0)) return no;
+  if (n > own + 3) { const parts = []; for (let i = 0; i < B.length; i += 31) if (/[^0]/.test(d.slice(i, i + 31))) parts.push(saw(a, B[i], i + 31 < B.length ? B[i + 31] - 1 : 0, h)); const e = await Promise.all(parts); if (!e.includes(null) && n > own + 3 + e.reduce((x, y) => x + y, 0)) return no; }
+  const fits = await Promise.all(days.map(async (i, j) => { const mine = v[3 + j * 2] - v[2 + j * 2], says = D36.indexOf(d[i]); if (Math.min(35, mine) === says) return true; if (says < mine) return false; const e = await saw(a, B[i], B[i + 1] - 1, h); return e === null || Math.min(35, Math.max(mine, e)) === says; })); return { ok: fits.every(Boolean), all: v[1] };
 }
 
 /* ---------------------------------------------------------------- the last evening: which key fits. The first block after the appointed minute decides; nobody knows its hash before */
@@ -89,9 +94,10 @@ async function act(a, b, u, now, h) {
   const s = secrets(); if (!s) return [400, { error: "thinking" }]; if (a === "safe") return [200, { sf: mine(u, now) }]; const d = a === "year" ? 1 : a === "peek" ? 2 : a === "play" ? 5 : a === "push" ? 7 : a === "find" ? Number(b.d) : 0; if (d && !(d >= 1 && d <= 7 && isOpen(d, now))) return [400, { error: "soon" }];
 
   if (a === "year") {
-    const [old] = await h.redis([["GET", "w:yr:" + u.a]]); if (old) { const y = h.parse(old); return [200, { y, ...(await solved(1, u, now, h)), top: await above(y.lit, h) }]; }
-    const str = String(b.d || ""), today = Math.floor((now - DAYS.from) / 864e5) + 1; if (!/^[0-9a-z]{300,366}$/.test(str) || Math.abs(str.length - Math.min(365, today)) > 1) return [400, { error: "year" }]; const n = Math.max(0, Math.min(1e7, Number(b.n) | 0)); if (await tries(u.a, 1, 12, h)) return [400, { error: "tries" }];
-    const c = await checked(u.a, str, n, h); if (!c.ok) return [400, { error: "year" }]; const y = { d: str, n, lit: [...str].filter(x => x !== "0").length, born: /^20\d\d-\d\d$/.test(b.born || "") ? b.born : undefined, g: Math.max(0, Math.min(366, Number(b.guess) | 0)) };
+    // "e": the events were counted too. A year from before that may be counted once more
+    const [old] = await h.redis([["GET", "w:yr:" + u.a]]), was = old ? h.parse(old) : null, same = async () => [200, { y: was, ...(await solved(1, u, now, h)), top: await above(was.lit, h) }], fail = e => was ? same() : [400, { error: e }]; if (was && (was.e || !b.d)) return same();
+    const str = String(b.d || ""), today = Math.floor((now - DAYS.from) / 864e5) + 1; if (!/^[0-9a-z]{300,366}$/.test(str) || Math.abs(str.length - Math.min(365, today)) > 1) return fail("year"); const n = Math.max(0, Math.min(1e7, Number(b.n) | 0)); if (await tries(u.a, 1, 12, h)) return fail("tries");
+    const c = await checked(u.a, str, n, h); if (!c.ok) return fail("year"); const y = { d: str, n, lit: [...str].filter(x => x !== "0").length, born: /^20\d\d-\d\d$/.test(b.born || "") ? b.born : undefined, g: was ? was.g : Math.max(0, Math.min(366, Number(b.guess) | 0)), e: b.e ? 1 : undefined };
     await h.redis([["SET", "w:yr:" + u.a, JSON.stringify(y)], ["HSET", "w:u:" + u.a, "lit", y.lit], ["ZADD", "w:lt", y.lit, u.i], ...(await ball(u, { l: y.lit }, h))]); u.lit = y.lit; return [200, { y, ...(await solved(1, u, now, h)), top: await above(y.lit, h) }];
   }
   if (a === "show") { const y = h.parse((await h.redis([["GET", "w:yr:" + u.a]]))[0]); if (!y) return [400, { error: "year" }]; await h.redis([["SET", "w:ys:" + u.i, JSON.stringify({ ...h.face(u), ...y }), "EX", 200 * 86400]]); return [200, { ok: 1 }]; }
