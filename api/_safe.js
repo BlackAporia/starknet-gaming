@@ -49,6 +49,12 @@ const tries = async (a, d, max, h) => { const k = `w:sa:${a}:${d}`, [n] = await 
 /* ---------------------------------------------------------------- day 1: the year of a wallet. The page counts it, the chain is asked about a few days at random: that is how proofs work */
 const D36 = "0123456789abcdefghijklmnopqrstuvwxyz";
 async function nonces(a, blocks, h) { return Promise.all(blocks.map(async b => { const x = await h.ask("starknet_getNonce", { block_id: b === "latest" ? b : { block_number: b }, contract_address: a }); return x.r != null ? Number(BigInt(x.r)) : x.e === 20 ? 0 : null; })); }
+// How much a wallet has done. Its nonce counts only what it has sent by itself: when somebody else pays for the gas, the transaction goes through a relayer and the nonce
+// stays where it was. So the cards with coins count too, each of them was read from the chain before it went out ("gv"; the older ones are still in the chat).
+async function history(u, h) {
+  const [nn] = await nonces(u.a, ["latest"], h); if (nn === null || nn >= S.nonce) return nn; const [ch] = await h.redis([["LRANGE", "w:ch", 0, 199]]);
+  return nn + Math.max(Number(u.gv) || 0, (ch || []).map(h.parse).filter(x => x && x.y === "card" && x.g && Number(x.p) === Number(u.i)).length);
+}
 async function checked(a, d, n, h) {
   const T = Math.min(DAYS.days.length - 1, d.length), days = []; while (days.length < 6) { const i = crypto.randomInt(0, T); if (!days.includes(i)) days.push(i); } const lit = [...d].map((c, i) => c !== "0" && i < T ? i : -1).filter(i => i >= 0); if (lit.length) days[0] = lit[crypto.randomInt(0, lit.length)];
   const v = await nonces(a, [DAYS.days[0], "latest", ...days.flatMap(i => [DAYS.days[i], DAYS.days[i + 1]])], h); if (v.some(x => x === null)) return { ok: true, all: v[1] };             // the chain does not answer: believe
@@ -103,7 +109,7 @@ async function act(a, b, u, now, h) {
   if (a === "key") {
     if (found(u).length < 7) return [400, { error: "words" }]; const o = (Array.isArray(b.order) ? b.order : []).map(low); if (!u.key) { const [free] = await h.redis([["SET", "w:kt:" + u.a, 1, "NX", "EX", 3]]); if (!free) return [429, { error: "fast" }]; }
     if (o.join() !== s.pass.join()) { const t = s.pass, x = o.slice(); let swap = 0; if (o.length === 7) { const bad = o.map((w, i) => w !== t[i] ? i : -1).filter(i => i >= 0); swap = bad.length === 2 && x[bad[0]] === t[bad[1]] ? 1 : 0; } return [200, { miss: 1, swap: swap || undefined }]; }
-    if (!u.key) { const [nn] = await nonces(u.a, ["latest"], h); if (nn !== null && nn < S.nonce) return [400, { error: "young" }]; const ipn = h.sign("ip|" + h.ip).slice(0, 8), late = now >= DRAW; const [first] = await h.redis([["HSETNX", "w:keys", u.i, `${now}|${ipn}`]]); await h.redis([["HSET", "w:u:" + u.a, "key", now], ...(await ball(u, { g: 1 }, h)), ...(first ? h.say({ y: "key", p: Number(u.i), n: u.n, f: u.f, v: Number(u.v) || undefined }) : [])]); u.key = now; await h.publish(now); return [200, { key: now, late: late ? 1 : undefined }]; }
+    if (!u.key) { const nn = await history(u, h); if (nn !== null && nn < S.nonce) return [400, { error: "young" }]; const ipn = h.sign("ip|" + h.ip).slice(0, 8), late = now >= DRAW; const [first] = await h.redis([["HSETNX", "w:keys", u.i, `${now}|${ipn}`]]); await h.redis([["HSET", "w:u:" + u.a, "key", now], ...(await ball(u, { g: 1 }, h)), ...(first ? h.say({ y: "key", p: Number(u.i), n: u.n, f: u.f, v: Number(u.v) || undefined }) : [])]); u.key = now; await h.publish(now); return [200, { key: now, late: late ? 1 : undefined }]; }
     return [200, { key: Number(u.key) }];
   }
   return [400, { error: "action" }];
